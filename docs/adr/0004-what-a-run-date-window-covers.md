@@ -19,9 +19,9 @@ comparison of two times:
 
 - a tool's own date filter may compare a different time from the one
   the analyser would compare, and its zone and bounds may not be known;
-- many tool times are of unknown zone, or in the examined host's local
-  time, and ADR 0001 places such times on the timeline rather than
-  leave them out;
+- many tool times are of unknown zone, and some may be in the examined
+  host's local time, and ADR 0001 places such times on the timeline
+  rather than leave them out;
 - some records outside the date window are needed by rows inside it: the
   records that bound an active window or link a row to its account, and
   the ones the host facts are read from.
