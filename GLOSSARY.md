@@ -49,14 +49,25 @@ Said of a record that adds to an action only alongside records that
 show it.
 
 **Descriptor** *(provisional)*:
-The short phrase that says what an action was, the same whichever of
-its foundational records were found.
+The short phrase that says what an action was, written from the
+template for its kind of action and filled from the row values; the
+template is the same whichever of its foundational records were found.
+A known-bad match expands it, by a prefix, an addition or a change,
+with what made the row known-bad, such as the behaviour or the name
+matched; it never replaces it.
 _Avoid_: Map/Tag, tag, label, description, event name
 
 **Details** *(provisional)*:
-The relevant values an action's records contribute, each value once;
+The row values an analyst needs to read the action, each value once;
 also the timeline column that holds them.
 _Avoid_: payload, fields, key values
+
+**Row values**:
+A row's values, taken once from its records when they are joined,
+deduplicated and cleaned up, each still known by the field and kind of
+record it came from. Every later step reads them, never the records
+again.
+_Avoid_: compiled values (compiled is said of the C# helpers)
 
 **Row**:
 On its own, always a timeline row. It stands for one action, whether
@@ -97,10 +108,16 @@ _Avoid_: benign (as a term of its own), normal, whitelisted, false
 positive
 
 **Known-bad** *(provisional)*:
-Something in the input that matches what is held as known to be
-malicious, together with what it matched. It reports the match, not a
-judgement beyond it.
+Something in the input that matches a condition the knowledge base
+holds as bad behaviour, or a case indicator, together with what it
+matched. It reports the match, not a judgement beyond it.
 _Avoid_: IoC, detection, alert, hit, finding
+
+**Priority** *(provisional)*:
+How likely a row, its action with its values, is to be a tell, as one
+of a set of ordered categories by which the analyst can bring leads
+first; "not stated" where nothing is said of it.
+_Avoid_: severity, confidence, score
 
 **Unreviewed test**:
 A test the analyser's project ran on another party's tool and sent to
@@ -111,7 +128,14 @@ _Avoid_: finding
 ### Inputs
 
 **Input**:
-What the analyst gives a run: one path, and what it brings with it.
+What the analyst gives a run as evidence: one path, and what it brings
+with it. Case indicators are given beside it.
+
+**Case indicator** *(provisional)*:
+A literal value the analyst gives a run for this case, such as a file
+name, an address or an account, matched against the values of the
+run's rows before any noise rule drops one.
+_Avoid_: IoC
 
 **Collection**:
 One host's artefacts in a recognised form, however packed: a
@@ -479,13 +503,15 @@ _Avoid_: super-timeline, merged timeline, unified timeline, report
 
 **Overview**:
 The analyser's output that sums up one run for the analyst: the host
-facts, known-bad, the DFIQ part, what the run read, verified, could not
+facts, its rows counted by priority, the case indicators matched and
+not matched, the DFIQ part, what the run read, verified, could not
 read and does not know, and what its noise rules dropped.
 _Avoid_: summary, report
 
 **Run folder**:
 The folder one run creates for its outputs and records: the analyser's
-outputs, the native outputs and the run log.
+outputs, the native outputs, the run log, and a copy of the case
+indicator file where one was given.
 _Avoid_: output folder, results folder
 
 **Run log**:
@@ -514,11 +540,15 @@ is.
 - A **Kind of record** shows a kind of **Action**; an **Action**'s
   **Sources** include at least one **Foundational** record or set, and
   any number of **Complementary** records
-- An **Action** has one **Descriptor** and its **Details**
+- An **Action** has one **Descriptor** and its **Details**; both, and
+  every check on a row, are read from its **Row values**
 - A **Collection** or **Loose file** is **Verified** or **Unverified**
   at **Intake**; only a **Reference hash** makes it verified
 - A row has one **Row time**, with its **Time label** and **Zone
   basis**
+- A row has one **Priority**, the highest that any of its matches or
+  its action earns; a row matching a **Case indicator** matches
+  **Known-bad**
 
 ## Flagged ambiguities
 
@@ -555,5 +585,7 @@ is.
   machine.
 - "Event" *(provisional)* means only an event of a Windows event log
   (its channel, provider and ID), never a row or an action.
+- A priority is not certainty: it says how likely a row is to be a
+  tell, never how firmly the knowledge behind it is established.
 - "Finding" is not used in the analyser's outputs: a test of its own
   not yet reviewed is an unreviewed test.

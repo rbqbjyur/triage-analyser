@@ -56,18 +56,22 @@ reach.
 - Rules are data, one table in the script. Each has a name of the
   analyser's own, the records whose rows it tests, named by what
   identifies them (a Windows event by its channel, provider and ID),
-  and conditions on the values of those records, all of which must
-  hold; a condition may narrow a rule to one kind of record, such as a
-  4624 of one logon type.
+  and conditions on the row values those records gave, all of which
+  must hold; a condition may narrow a rule to one kind of record, such
+  as a 4624 of one logon type. The row values are taken once from a
+  row's records when they are joined, deduplicated, each still known
+  by the field and kind of record it came from; no rule reads the
+  records again. (Amended 2026-12-02: it read "conditions on the values
+  of those records".)
   Each condition is one comparison from a closed list of literal forms
   (equals, one of a set, starts with, ends with, a number at most or at
   least); no pattern language is used, and no other program's rule
-  language is emulated. A condition on a field the record lacks is not
-  met, so the row is kept.
+  language is emulated. A condition on a value the row values lack is
+  not met, so the row is kept.
 - Where the knowledge states a count, a rule carries it as a bound:
-  the rows resting on records that match the rule and share named
-  fields, such as the account or the source, within a time span, are
-  dropped only while those records' number stays within the bound.
+  the rows that match the rule and share named values, such as the
+  account or the source, within a time span, are dropped only while
+  the number of records they rest on stays within the bound.
   Past it, every row of the group is kept.
 - A rule may hold only on one host role, such as a workstation, a
   member server or a domain controller. The host's role is one of the
@@ -91,8 +95,8 @@ reach.
   after the run, dropped by a noise rule, or not in a row with its
   reason.
 - The run log counts drops per rule and per tool output, a rule that
-  dropped nothing included, and per rule the rows kept because a field
-  its condition tests was absent.
+  dropped nothing included, and per rule the rows kept because a value
+  its condition tests was absent from the row values.
 - The overview gives one entry per rule: its name, its condition in
   words, the knowledge it rests on with its certainty, and its count; a
   rule not applied because the host's role was not established is named
