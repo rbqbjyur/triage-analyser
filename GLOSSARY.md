@@ -278,6 +278,22 @@ to be UTC, to what could fall between them in some zone from UTC-12:00
 to UTC+14:00.
 _Avoid_: date range, time window, window (alone)
 
+### Knowledge a release carries
+
+**Knowledge snapshot**:
+Everything the analyser takes from the knowledge base for one
+release, at one point in time: each item in the analyser's own words,
+with the knowledge base's answer on it and that answer's certainty, or
+with the analyser's own unreviewed test it rests on, and each needed
+item the knowledge base does not hold. It stays with the project; the
+release's code carries what it relies on.
+_Avoid_: knowledge cache, export, knowledge table
+
+**Point in time**:
+The revision of the knowledge base a knowledge snapshot was taken at.
+A run names it.
+_Avoid_: knowledge version
+
 ### What a run cannot say
 
 **Caveat**:
