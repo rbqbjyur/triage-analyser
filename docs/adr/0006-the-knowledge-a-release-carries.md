@@ -34,17 +34,17 @@ own licence covers when its knowledge came from other people's work.
 ## Decision Outcome
 
 Chosen option: a private snapshot, the release's code carrying each
-kept item with what it rests on; knowledge text written as it is in a
-UTF-8 script with a byte order mark; and the analyser's code and data
-under 0BSD, with only content copied word for word from another work
-keeping that work's licence. Because a published snapshot would show
-more of a private knowledge base than any release uses, while the code
-already carries everything a release relies on; because
-transliteration changes the knowledge's own words and escapes hide the
-text from the person reading a change; and because the project holds
-that facts about Windows and its artefacts carry no one's licence,
-whichever source they were learned from, while what is copied from a
-work keeps that work's.
+kept item with what it rests on; knowledge text written in its own
+characters in a UTF-8 script with a byte order mark; and the
+analyser's code and data under 0BSD, with only content copied word for
+word from another work keeping that work's licence. Because a
+published snapshot would show more of a private knowledge base than
+any release uses, while the code already carries everything a release
+relies on; because transliteration would change values that must match
+the records exactly, and escapes hide the text from the person reading
+a change; and because the project holds that facts about Windows and
+its artefacts carry no one's licence, whichever source they were
+learned from, while what is copied from a work keeps that work's.
 
 - A knowledge snapshot holds, for one release, everything the analyser
   takes from the knowledge base, at one point in time: each item in
@@ -62,8 +62,16 @@ work keeps that work's.
   knowledge base. The snapshot is taken again whenever the knowledge
   base announces a change to a subject it holds, and before each
   release.
-- The script is saved as UTF-8 with a byte order mark, and knowledge
-  text is kept as the knowledge base gives it, in any script. The
+- The script is saved as UTF-8 with a byte order mark. The knowledge
+  it keeps is in the analyser's own form and words wherever that
+  serves the analyser better, carrying the knowledge base's meaning
+  and certainty: the knowledge base's wording is for those who build
+  the analyser, not text for its code. A value the analyser must match
+  exactly, an identifier copied from another work, content copied word
+  for word under its licence, and any character outside ASCII are
+  written as they are, never transliterated or escaped. (Amended
+  2026-12-02: it read "knowledge text is kept as the knowledge base
+  gives it, in any script".) The
   project's static check names every invisible or confusable character
   in the script by line and code point, and refuses typographic
   quotation marks outside single-quoted strings, so that what a change
