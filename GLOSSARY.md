@@ -416,9 +416,15 @@ name; for other loose files, the analyst's placement; otherwise not
 determined.
 _Avoid_: host source
 
+**Host role** *(provisional)*:
+The kind of machine the examined host is in its network, such as a
+workstation, a member server or a domain controller.
+_Avoid_: server type, machine role
+
 **Host facts**:
 What a run establishes about the examined host, such as its name, its
-Windows release and its time zone, each with what it rests on.
+Windows release, its time zone and its host role, each with what it
+rests on.
 _Avoid_: host profile, target info
 
 ### Runs
@@ -457,8 +463,8 @@ _Avoid_: super-timeline, merged timeline, unified timeline, report
 
 **Overview**:
 The analyser's output that sums up one run for the analyst: the host
-facts, known-bad, the DFIQ part, and what the run read, verified, could
-not read and does not know.
+facts, known-bad, the DFIQ part, what the run read, verified, could not
+read and does not know, and what its noise rules dropped.
 _Avoid_: summary, report
 
 **Run folder**:
@@ -529,6 +535,8 @@ is.
   always "Windows Timeline".
 - "Session" never stands alone: an active window is not a logon
   session, and a logon session may hold several active windows.
+- "Workstation" is said only of a host role, never of the analysis
+  machine.
 - "Event" *(provisional)* means only an event of a Windows event log
   (its channel, provider and ID), never a row or an action.
 - "Finding" is not used in the analyser's outputs: a test of its own
