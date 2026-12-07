@@ -102,9 +102,12 @@ reach.
   rule not applied because the host's role was not established is named
   with that reason.
 - The noise file holds every dropped row in the timeline's columns,
-  with one more naming the rule that dropped it. Its source references
-  locate each record in the kept native output, as the timeline's do
-  (no output is hashed: amended 2026-12-07, ADR 0009).
+  with one more naming the rule that dropped it. Its Source names the
+  artefacts each row rests on, as the timeline's does, and its JSON
+  Lines form gives each record's place in the kept native output
+  (amended 2026-12-07, ADR 0011, where it had said that its source
+  references locate each record in the kept native output; no output
+  is hashed: amended 2026-12-07, ADR 0009).
 - A drop resting on knowledge that is not settled carries its caveat
   on its row in the noise file, and the Warnings section has one line
   per such rule, with its count.

@@ -74,12 +74,25 @@ On its own, always a timeline row. It stands for one action, whether
 one record shows it or several, from one artefact or more.
 
 **Source** (the column):
-The timeline's last column, listing an action's sources, each by a
-source reference.
+The timeline's last column: a quick reference to the artefacts an
+action rests on, as one analyst tells another where it was found, each
+by a source reference.
 _Avoid_: proof, evidence, origin, provenance, citation
 
 **Source reference**:
-One entry in Source, locating one record in the kept native output.
+One entry in Source: an artefact's file, by its name where that name is
+unique in the input and the file sits where that artefact normally
+lives, else by its source path; a file with no source path (a loose
+file, a collection entry with no manifest row) by its name alone; with,
+in brackets, the event ID, table or key its records come from where the
+file holds more than one, such as `Security.evtx [4624]`. It does not
+locate a record.
+
+**Record locator**:
+Where one record a row rests on sits in the kept native output: the
+output file and the record's line, row or item. Given only in the JSON
+Lines form of the analyser's outputs.
+_Avoid_: source reference (for this), citation
 
 **Source path**:
 The path a file had on the examined host, as the collection records
@@ -418,6 +431,11 @@ act: inside a logon session, outside any lock or sleep. Lock and sleep
 are *(provisional)*, as logon session is.
 _Avoid_: window (alone), session
 
+**Power period** *(provisional)*:
+A span in which the examined host was running, from a boot or resume to
+a shutdown, sleep, hibernate or crash, as its records show.
+_Avoid_: uptime, session
+
 **Attribution**:
 The account or accounts a row names as having acted, with its
 attribution basis. It is always about accounts, never a host or a
@@ -431,8 +449,9 @@ It names the account the records name, not the person at the keyboard.
 
 **Attribution by active window**:
 Attribution where no record names the account, so the row names every
-account with an active window containing its time. It says who could
-have acted, not who did.
+account with an active window containing its time, bar the active
+windows in the accounts noise file. It says who could have acted, not
+who did.
 
 **Attribution basis**:
 What a row's attribution rests on: definitive, by active window, or
@@ -440,7 +459,8 @@ not determined.
 
 **Accounts output**:
 The analyser's output of the accounts that had active windows on the
-examined host, with those windows.
+examined host, with those active windows, and of the host's power
+periods.
 
 **Examined host**:
 The one Windows machine whose artefacts a run reads.
@@ -519,8 +539,8 @@ _Avoid_: output folder (for this)
 
 **Timeline**:
 The analyser's main output for one examined host: its actions, one row
-each, in order of row time, each row citing its sources last. It is
-never a super-timeline.
+each, in order of row time, each row naming last the artefacts its
+sources come from. It is never a super-timeline.
 _Avoid_: super-timeline, merged timeline, unified timeline, report
 
 **Overview**:
@@ -532,9 +552,21 @@ _Avoid_: summary, report
 
 **Run folder**:
 The folder one run creates for its outputs and records: the analyser's
-outputs, the native outputs, the run log, and a copy of the case
-indicator file where one was given.
+outputs, the native outputs, the filters it writes, the run log, the
+list of what was found and not read, and a copy of the case indicator
+file where one was given.
 _Avoid_: output folder, results folder
+
+**Noise file**:
+The analyser's output of the rows its noise rules dropped, in the
+timeline's columns, with one more naming the rule that dropped each.
+Kept for checking; not read by default.
+
+**Accounts noise file**:
+The analyser's output of the active windows of logon sessions whose
+logon row a noise rule dropped, in the accounts output's columns, with
+one more naming the rule. Those active windows give no row attribution
+by active window.
 
 **Run log**:
 The analyser's own plain-text log of one run, kept with its outputs.
