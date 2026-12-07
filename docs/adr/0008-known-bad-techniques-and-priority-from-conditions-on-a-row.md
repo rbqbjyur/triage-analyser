@@ -135,8 +135,9 @@ knowledge is but how likely this particular thing is to be a tell.
   read, is not searched; the overview says what was.
 - The only third-party content a row carries for this is ATT&CK's
   technique and tactic IDs and names, under ATT&CK's terms (ADR 0006).
-- The case indicator file is copied into the run folder, so it is
-  hashed with the run's outputs and the run shows exactly what was
-  matched; the analyser computes no hash of an input of its own.
+- The case indicator file is copied into the run folder, so the run
+  shows exactly what was matched; the analyser computes no hash of an
+  input of its own, and the copy is not hashed (amended 2026-12-07,
+  ADR 0009).
 - The priority column's name and its categories may change when the
   knowledge base gives its own words for them.

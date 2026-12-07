@@ -67,7 +67,11 @@ cannot be filled says so. The rule itself is unchanged.
     collection. The run still processes everything it can. No
     confirmation is asked, since an unverifiable input is not a mode
     the analyst chooses; it is labelled on the reference-hash line, in
-    the Warnings section and in the overview.
+    the Warnings section and in the overview. WARN too where the analyst
+    skipped the intake check by its parameter, "intake not checked, at
+    the analyst's request: not verified" (amended 2026-12-07, ADR 0009).
+    Giving the parameter is the confirmation, as for any mode an
+    unprompted run is given.
   - FAIL on a mismatch, both hashes named: nothing is analysed, every
     later check is not run, and the verdict is FAIL, not STOPPED.
   - A split zip that is not complete or not in order is refused before
@@ -77,22 +81,27 @@ cannot be filled says so. The rule itself is unchanged.
   row, filtered out by the analyser after the run, dropped by a noise
   rule, or not in a row with its reason; what a tool filtered during
   its own run is never part of the sum, and a record not accounted for
-  fails the check), and every output was written and hashed.
+  fails the check), and every output was written (no output is hashed:
+  amended 2026-12-07, ADR 0009).
   - WARN where the tool reports a file damaged and only partly reads
-    it, or reports it unreadable and takes nothing from it.
+    it, or reports it unreadable and takes nothing from it; and where
+    the analyst chose to go on without a tool the input needed, its
+    files not read at the analyst's request (amended 2026-12-07, ADR
+    0009).
   - FAIL on a processing error: a tool's run failed or its output
     could not be read; a file the analyser could not read, extract or
     stage; a file that fails its manifest check (it is not read, and
     the run goes on); counts that do not reconcile; an output not
-    written or not hashed; and, where a missing tool or an untested
-    output form does not stop the run, a tool the run needed that was
-    not found, or a tool output of an untested form whose rows are not
-    read.
+    written; and a tool output of an untested form, whose rows are not
+    read (amended 2026-12-07, ADR 0009: a tool the run needs that is
+    not found stops the run unless the analyst goes on without it).
 - The verdict is PASS only when both checks pass, WARN when the worse
   is WARN, FAIL when either fails. Exit codes: 0 PASS, 1 WARN, 2 FAIL,
   3 STOPPED (a fatal error, Ctrl+C where it can be caught, or the loose
   fallback's index reaching its limit, which stops the run before
-  analysis; every later check not run). A refusal is STOPPED too, exit
+  analysis; every later check not run; a tool the input needs not
+  found, unless the analyst goes on without it: amended 2026-12-07,
+  ADR 0009). A refusal is STOPPED too, exit
   3 (amended 2026-11-26): a run declined before any analysis for how
   it was called (a value or argument not accepted, prompts nobody can
   answer, an output parent that cannot be used, an input inside the

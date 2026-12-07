@@ -70,11 +70,11 @@ Windows 11 with Windows PowerShell 5.1:
   analysis machine or a tools folder.
 - Each filter a run uses is defined in the script: given on the tool's
   command line where it takes one, otherwise written from the script
-  into the run folder and hashed with the outputs. A batch file the
-  tool ships may be used instead where it covers what a run needs with
-  little more. Which filters a tool may apply is unchanged: a tool's
-  own date filter only where it keeps every record the date window
-  would keep (ADR 0004).
+  into the run folder (no longer hashed: amended 2026-12-07, ADR
+  0009). A batch file the tool ships may be used instead where it
+  covers what a run needs with little more. Which filters a tool may
+  apply is unchanged: a tool's own date filter only where it keeps
+  every record the date window would keep (ADR 0004).
 - Each table is checked at load: its required fields present, no
   unknown fields, each value of its type. A table that fails stops the
   run before any input is read.

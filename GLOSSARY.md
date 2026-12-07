@@ -231,14 +231,15 @@ or a collection whose collector's own records hold a reference hash
 for it. A split zip is verified only when every volume is.
 
 **Unverified**:
-Said of a collection or loose file that no reference hash vouches for,
-always with its reason: no reference hash (a zip without one, loose
-files, a split zip with a volume lacking one), manifest only (an
-extracted collection with no reference hash, whose files are compared
-with per-file hashes held inside it, which nothing vouches for), not
-verified by the analyser (a mounted image), or the collector's records
-not held (where what a collector's own records hold is a knowledge
-gap).
+Said of a collection or loose file that no reference hash vouches for
+at intake, always with its reason: no reference hash (a zip without
+one, loose files, a split zip with a volume lacking one), manifest
+only (an extracted collection with no reference hash, whose files are
+compared with per-file hashes held inside it, which nothing vouches
+for), not verified by the analyser (a mounted image), the collector's
+records not held (where what a collector's own records hold is a
+knowledge gap), or intake not checked (skipped at the analyst's
+request).
 
 **Check**:
 One named thing a run establishes, with a status of its own.
@@ -258,8 +259,8 @@ reason. It is never a pass.
 The second of the two checks a run's verdict rests on, after intake:
 that everything the run read went through its tool and into the
 outputs without error, each tool's output read, every record accounted
-for, and the outputs written and hashed. It says nothing of what the
-collection holds.
+for, and the outputs written. It says nothing of what the collection
+holds.
 
 **Tied**:
 Said of the collector's log, which belongs to the zip or volumes its
@@ -365,8 +366,8 @@ _Avoid_: missing, absent, not found, gap
 
 **Not read**:
 Said of a file or folder in the input whose records the run does not
-take in, always with its reason: given to no tool, or its tool's
-output not taken in.
+take in, always with its reason: given to no tool, its tool gone
+without at the analyst's request, or its tool's output not taken in.
 _Avoid_: empty, skipped, ignored
 
 **Unreadable**:
@@ -488,6 +489,25 @@ _Avoid_: rejection
 **Tools folder**:
 A folder holding the Eric Zimmerman tools as Get-ZimmermanTools lays
 them out, given for a run in place of looking the tools up.
+
+**Output form**:
+The shape of one tool output that the analyser reads: a CSV's header,
+or the keys of a JSON record, as tested. An output in a form not
+tested is not read. It is never a collection's form.
+_Avoid_: output version, format (alone)
+
+**Dirty hive** *(provisional)*:
+A registry hive whose transaction logs hold changes not yet written
+into the hive file.
+
+**Replayed** *(provisional)*:
+Said of a hive read with its transaction logs' changes applied.
+_Avoid_: recovered
+
+**Unreplayed** *(provisional)*:
+Said of a hive read as the hive file alone, its transaction logs not
+applied.
+_Avoid_: clean, raw
 
 ### Outputs
 

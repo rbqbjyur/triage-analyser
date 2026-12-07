@@ -12,10 +12,10 @@ yet released. An analyst may give a run a date window, an optional
 start and end in UTC, to limit the run to what falls between them.
 Each Eric Zimmerman tool is run only for what the timeline needs,
 filtered by the tool itself where it can; what a tool writes for its
-run is kept, hashed and never trimmed. This decision has the analyser
-apply the date window after every run, whether or not the tool
-filtered. Several things make a date window harder than a
-comparison of two times:
+run is kept and never trimmed (not hashed: amended 2026-12-07, ADR
+0009). This decision has the analyser apply the date window after
+every run, whether or not the tool filtered. Several things make a
+date window harder than a comparison of two times:
 
 - a tool's own date filter may compare a different time from the one
   the analyser would compare, and its zone and bounds may not be known;
