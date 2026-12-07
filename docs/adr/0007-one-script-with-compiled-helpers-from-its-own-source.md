@@ -100,6 +100,10 @@ Windows 11 with Windows PowerShell 5.1:
 
 ### Consequences
 
+- The Timeline Explorer plugin released with the analyser (ADR 0011)
+  is a compiled library, built from source in the repository. It is
+  optional and no part of a run: the script never loads it, and the
+  reasons above are about the run. (Added 2026-12-07.)
 - An analysis machine whose security product blocks the compiler, or
   that enforces a constrained language mode, stops every run until the
   examiner allows it; the analyser does not run in a reduced form.

@@ -14,7 +14,9 @@ as well. The analyser reads one form from each tool and builds its own
 outputs from it: the timeline, the accounts output and the overview,
 which are what the analyst opens. A time it reads must be placed on a
 UTC timeline; a value it reads must be the one the tool found; and
-each row must cite the file and record it came from.
+each row must cite the file and record it came from (amended
+2026-12-07, ADR 0011: the timeline names the artefact, and the JSON
+Lines form gives the record).
 
 An examiner will ask:
 
@@ -93,7 +95,10 @@ see.
   ADR 0001 says for a time without a UTC basis.
 - **What is kept.** Each tool writes only the form the analyser reads.
   What it writes for the run is kept in the run folder, never trimmed,
-  so that every row's source can be cited and checked. No second run
+  so that an analyst can check a row against the records it came from
+  (amended 2026-12-07, ADR 0011, where it had said "so that every
+  row's source can be cited and checked": Source names the artefacts,
+  and each record's place is given in the JSON Lines form). No second run
   for another form, no second form, and no copy of a tool's output in
   another form; the two readings of a hive under ADR 0009 are
   unchanged.
@@ -109,8 +114,10 @@ see.
 ### Consequences
 
 - An analyst who wants a tool's output in Timeline Explorer runs the
-  tool, or opens the analyser's timeline, which cites the JSON record
-  behind each row.
+  tool, or opens the analyser's timeline, whose Source names the
+  artefacts behind each row; the JSON Lines form gives each record's
+  place in the kept output (amended 2026-12-07, ADR 0011, where it had
+  said that the timeline cites the JSON record behind each row).
 - After a tool update, an output whose CSV header or JSON keys are not
   those tested fails processing (ADR 0009), and so does a CSV time in
   a form not tested. A changed value under a tested key or column is
