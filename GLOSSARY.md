@@ -97,8 +97,10 @@ records belong together, saying which records make one action's row.
 
 **Native output** *(provisional)*:
 What an Eric Zimmerman tool writes for its run within the analyser, in
-the tool's own form. Nothing the analyser writes itself is native
-output.
+the tool's own form: the one form the analyser reads from it (ADR
+0010), a working file for the analyser's own outputs. Nothing the
+analyser writes itself is native output, nor is a tool's console-log
+file.
 _Avoid_: full native output, raw output, EZ output
 
 **Noise** *(provisional)*:
