@@ -81,6 +81,11 @@ inside it, as the analyst's own retrieval.
   of the collector's fixed size, and, where the log is given, exactly
   the volumes the log lists; otherwise it is refused before analysis,
   naming the volume.
+- The analyst may skip the hash checks, the zip's or each volume's
+  against the log and the manifest compare below, by a parameter, for
+  results before the input is verified; a split zip is still refused
+  when it is not complete or not in order. The run is then labelled
+  not verified and gives WARN (amended 2026-12-07, ADR 0009).
 - A verified zip is taken as written. Each entry the run reads takes
   its source path from its row in the collector's manifest
   (`collection.csv`); an entry it reads with no row, or a row it needs
