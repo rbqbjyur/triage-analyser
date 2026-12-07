@@ -47,6 +47,7 @@ An examiner will ask:
 - what each column holds, and how a row's source can be found again;
 - how times are written, and which times were converted;
 - what a line break inside a cell does in each reader;
+- what a colour on the timeline means, and where it is shown;
 - which files a run writes, under which names, and in which formats;
 - what may change between releases without notice.
 
@@ -102,17 +103,31 @@ A byte order mark on the CSVs:
 - One, so that spreadsheets read UTF-8 when the file is opened
   directly.
 
+Colour:
+
+- None.
+- Whole rows, by tactic or by priority.
+- Cells, each coloured column with colours of its own: Tactics by
+  tactic, Priority by category.
+
+The tactic that colours a Tactics cell, where a row has several:
+
+- The first in ATT&CK's matrix order.
+- One fixed for each kind of action.
+- The tactic the row's strongest technique serves in that action.
+
 ## Decision Outcome
 
 Chosen options: the analyser's own columns; Source as artefacts an
 analyst names, with record locators in the JSON Lines form only; real
 line breaks in Details only; JSON Lines when asked for, with the CSVs
 optional; two ODS workbooks; times converted; the host in the file
-names only; no byte order mark. Because the timeline is read first in
-Timeline Explorer, where the grid shows a row's first line and the
-details pane is where a long value is read; because Source is a quick
-reference an analyst reads in passing, as a report would cite it, not
-a record locator; because a JSON form costs the analyst nothing only
+names only; no byte order mark; colour on the Tactics and Priority
+cells, the tactic the action serves. Because the timeline is read
+first in Timeline Explorer, where the grid shows a row's first line
+and the details pane is where a long value is read; because Source is a
+quick reference an analyst reads in passing, as a report would cite it,
+not a record locator; because a JSON form costs the analyst nothing only
 when it is not written for a run no agent reads; because the noise is
 kept for checking, not read by default, and a large noise sheet would
 slow the opening of the results; because a time placed unconverted
@@ -121,7 +136,14 @@ outputs of runs on several hosts in one folder; and because every
 CSV the analyser writes is read by programs as well as people, and
 common CSV readers that are not told of a byte order mark take it into
 the first column's name (Python's `csv` module on a file opened as
-plain UTF-8; Node's csv-parse with its default settings).
+plain UTF-8; Node's csv-parse with its default settings). Colour goes
+on cells, not rows, so that each column keeps colours of its own and
+tactic and priority show at once; it follows the tactic the action
+serves, because MITRE defines no main tactic for a technique (it lists
+a technique under each tactic it can serve), and the same technique
+can serve one tactic in one action and another in the next. Neither
+MITRE nor any rule engine, timeline viewer or security platform
+examined defines colours for tactics.
 
 - **Columns**, in order: `Time (UTC)`, `Time (host local)`, `Priority`,
   `Host`, `Account`, `Attribution`, `Tactics`, `Descriptor`, `Details`,
@@ -134,9 +156,11 @@ plain UTF-8; Node's csv-parse with its default settings).
   `; an account acted on goes in Details. `Attribution` is `definitive`,
   `active window (W12; W15)` naming the accounts output's active
   windows, or `not determined (...)`. `Tactics` and `Techniques` give
-  each ID with its name, techniques strongest first. `Known-bad` names
-  the condition, or `case indicator: <value>`, and is empty where none
-  matched.
+  each ID with its name, techniques strongest first; Tactics gives
+  first the tactic the row's strongest technique serves in its action,
+  then the row's other tactics in ATT&CK's matrix order. `Known-bad`
+  names the condition, or `case indicator: <value>`, and is empty where
+  none matched.
 - **Source** lists each distinct artefact a row rests on once,
   foundational first, joined by `; `: the file by its name where that
   name is unique in the input and the file sits where that artefact
@@ -252,6 +276,30 @@ plain UTF-8; Node's csv-parse with its default settings).
   (UTC)` room for its full form, and names its rules `noctuary-<name>`,
   never `Format<n>`. It is unsigned; its SHA-256 is published with the
   release. No run loads it.
+- **Colour** is on two cells of a row, never the whole row, and never
+  the only sign of a value: each colour is the word in its own cell.
+  - Tactics: the tactic the row's strongest technique serves in its
+    action, where the knowledge base states which one; a light neutral
+    fill where a row has tactics and the knowledge base does not state
+    which one the action serves; no fill where a row has no tactic.
+    Tactics are grouped by meaning, one hue for each group, lighter and
+    darker shades within it; light fills under black text, at a
+    contrast of at least 7:1.
+  - Priority: red for the top category, lightening to white for the
+    lowest stated; "not stated" has a neutral look of its own, never
+    white, so that it never reads as low.
+  - Known-bad has no colour of its own: its text and the row's
+    priority carry it.
+  - In Timeline Explorer the colours are cell rules in the plugin's
+    default layouts for the timeline and the noise file; the accounts
+    outputs have none. A CSV opened without the plugin has no colour,
+    and the analyser ships no global rules.
+  - In ODS the Timeline and Noise sheets carry the same colours as
+    standard ODF conditional styles, with fixed cell fills where Calc
+    does not apply them; the Overview and Accounts sheets have none.
+  - The CSV, the JSON Lines form, the run log and the overview carry no
+    colour. The README gives the legend: each colour, its word and its
+    RGB value. The colours themselves are not contract.
 
 ### Consequences
 
@@ -269,6 +317,12 @@ plain UTF-8; Node's csv-parse with its default settings).
   analyst has changed keeps its column order after an upgrade, so a
   column added in a later release lands at the end until that layout is
   removed.
+- An analyst who opens the CSV in Timeline Explorer without the
+  plugin, or in Calc, sees no colour; the Tactics and Priority words
+  carry the same information.
+- Where the knowledge base does not state which tactic an action
+  serves, the Tactics cell shows the neutral fill, and the release says
+  so.
 - With `-NoCsv -Ods`, the noise files are only in ODS, which a text
   search cannot read.
 - Calc's import, with the character set left at Automatic, misread the
