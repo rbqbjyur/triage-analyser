@@ -107,6 +107,16 @@ _Avoid_: correlation, merge, combine, aggregate
 **Join rule**:
 The analyser's rule, written from what the knowledge base holds of how
 records belong together, saying which records make one action's row.
+What it states (the values two records must share, their order, how
+far apart in time they fall, each record's role) is the knowledge
+base's; the analyser decides only how a rule is written down and
+applied.
+
+**Link** *(provisional)*:
+A tie from a row to a record of another action, through which the row
+takes values without joining that record, such as the logon session
+behind a process start. The linked record keeps its own row.
+_Avoid_: join (for this), reference, lookup
 
 **Native output** *(provisional)*:
 What an Eric Zimmerman tool writes for its run within the analyser, in
@@ -591,6 +601,8 @@ is.
 - A **Collection** is in one **Form**
 - An **Artefact** is held as one or more files; a **Record** comes from
   one **Artefact**
+- A **Record** may show more than one **Action**, and is then in one
+  row for each
 - A **Kind of record** shows a kind of **Action**; an **Action**'s
   **Sources** include at least one **Foundational** record or set, and
   any number of **Complementary** records

@@ -128,8 +128,9 @@ knowledge is but how likely this particular thing is to be a tell.
   unless the owner ships it with the knowledge gap named (ADR 0003).
 - A condition that needs several actions together, or a count over
   time, cannot be tested on one row's values. How such a condition is
-  stated is asked of the knowledge base, and how the analyser tests it
-  is decided with the joining of records into rows.
+  stated is asked of the knowledge base; the analyser tests it over the
+  rows of a group and marks every row of a group that meets it
+  (amended 2026-12-07, ADR 0012).
 - A renamed program is not matched by its name, and a record filtered
   out (outside the event set or the date window), or in a file not
   read, is not searched; the overview says what was.
