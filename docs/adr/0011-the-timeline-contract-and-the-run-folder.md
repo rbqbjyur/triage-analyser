@@ -116,6 +116,18 @@ The tactic that colours a Tactics cell, where a row has several:
 - One fixed for each kind of action.
 - The tactic the row's strongest technique serves in that action.
 
+An action that crosses hosts, in `Host`:
+
+- The examined host alone, the other host in Details.
+- Source and destination, each by its host name alone.
+- Source and destination, each by every name and address its records
+  give.
+
+A side of such an action that its records do not name:
+
+- `not determined (<reason>)` in its place.
+- `?` in its place, the reason in Caveats.
+
 ## Decision Outcome
 
 Chosen options: the analyser's own columns; Source as artefacts an
@@ -123,7 +135,10 @@ analyst names, with record locators in the JSON Lines form only; real
 line breaks in Details only; JSON Lines when asked for, with the CSVs
 optional; two ODS workbooks; times converted; the host in the file
 names only; no byte order mark; colour on the Tactics and Priority
-cells, the tactic the action serves. Because the timeline is read
+cells, the tactic the action serves; an action that crosses hosts as
+source and destination, each side by every name and address its
+records give, a side they do not name as `?` with its reason in
+Caveats (amended 2026-12-08). Because the timeline is read
 first in Timeline Explorer, where the grid shows a row's first line
 and the details pane is where a long value is read; because Source is a
 quick reference an analyst reads in passing, as a report would cite it,
@@ -143,7 +158,14 @@ serves, because MITRE defines no main tactic for a technique (it lists
 a technique under each tactic it can serve), and the same technique
 can serve one tactic in one action and another in the next. Neither
 MITRE nor any rule engine, timeline viewer or security platform
-examined defines colours for tactics.
+examined defines colours for tactics. A crossing names both sides
+because an analyst follows it to the other host and filters on that
+host's name or address, either of which a case's indicators may carry;
+values are written as the records give them, since a lookup made at
+analysis time says what a name resolves to then, not when the action
+happened. An unnamed side is a mark rather than the full token because
+`Host` is a narrow column read at a glance, and the reason is kept on
+the row (amended 2026-12-08).
 
 - **Columns**, in order: `Time (UTC)`, `Time (host local)`, `Priority`,
   `Host`, `Account`, `Attribution`, `Tactics`, `Descriptor`, `Details`,
@@ -161,6 +183,26 @@ examined defines colours for tactics.
   then the row's other tactics in ATT&CK's matrix order. `Known-bad`
   names the condition, or `case indicator: <value>`, and is empty where
   none matched.
+- **Host, where an action crosses hosts** (amended 2026-12-08): the
+  source, ` > `, then the destination, the source first whichever side
+  is the examined host (with DC01 examined, a logon to it:
+  `WKS01, wks01.corp.example (10.0.0.5) > DC01`; a connection from it:
+  `DC01 > FS02`). The examined host is written as the host facts give
+  it, with no mark. Each other side gives every host name its row's
+  values hold for it, then every address in brackets, comma-joined,
+  each as the records give it, with no name lookup; values are put
+  together on one side only where the knowledge base says they name the
+  same machine, every distinct value kept and only a repeated one
+  written once; ports go in Details. A side its records do not name is
+  `?`, and the row's Caveats say which side and why; a placeholder
+  value such as `-` is taken as naming nothing only where the knowledge
+  base says it means that. Where the value a record gives for the other
+  side is one the knowledge base says names the examined host itself
+  (such as a loopback address), the action does not cross hosts: `Host`
+  names the examined host alone, and the value goes in Details. An
+  action touching more than two hosts names its source and destination
+  here and the others in Details. Details keeps every value that names a
+  host under its own label, as its record gives it.
 - **Source** lists each distinct artefact a row rests on once,
   foundational first, joined by `; `: the file by its name where that
   name is unique in the input and the file sits where that artefact
@@ -210,10 +252,12 @@ examined defines colours for tactics.
   - JSON Lines with `-JsonLines` (placeholder name): one object per row,
     keyed by the column names, the same values and tokens as the CSV bar
     control pictures and the ODS's four spaces (it keeps the exact
-    value), several values as arrays, Details as an ordered list of
-    label and value, and `Records`, each source record's place in the
-    native output (its file relative to the run folder, and its line,
-    row or item).
+    value), several values as arrays, `Host` as an array of sides (one
+    for a row on the examined host alone, source then destination for
+    a crossing, each as the CSV writes it; amended 2026-12-08), Details
+    as an ordered list of label and value, and `Records`, each source
+    record's place in the native output (its file relative to the run
+    folder, and its line, row or item).
   - ODS with `-Ods`: `<host>_noctuary.ods`, sheets Overview, Timeline
     and Accounts; `<host>_noise.ods`, sheets Noise and Accounts noise.
     Each line of Details is its own paragraph, rows at optimal height,
@@ -240,7 +284,10 @@ examined defines colours for tactics.
   power period, a `Kind` column telling them apart, sorted by start,
   with the fields Window (`W1`, `W2`, ...), Kind, Account, Logon
   session, Logon kind, Remote host, Start, Start because, End, End
-  because, Duration, Caveats and Source. An active window opens at a
+  because, Duration, Caveats and Source. Remote host is a logon
+  session's other side in the form `Host` gives it, empty for a local
+  logon session, and `?` with a caveat for a remote one whose records
+  do not name it (amended 2026-12-08). An active window opens at a
   logon, unlock, resume, reconnect or switch back, and closes at a lock,
   sleep or hibernate, disconnect, switch away, logoff, shutdown or
   crash; a reconnect starts a new active window in the same logon
@@ -331,5 +378,7 @@ examined defines colours for tactics.
   when the pipeline is released.
 - Each artefact's usual place, the host's zone setting and its clock
   changes, what opens and closes an active window, and which values
-  lead Details for each kind of action are knowledge the analyser takes
-  from its knowledge base; where it is not held, the release says so.
+  lead Details for each kind of action, and which actions cross hosts,
+  which values name each side and which name the same machine, are
+  knowledge the analyser takes from its knowledge base; where it is not
+  held, the release says so.

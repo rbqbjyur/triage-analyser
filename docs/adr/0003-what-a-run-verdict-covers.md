@@ -122,7 +122,9 @@ cannot be filled says so. The rule itself is unchanged.
   A cell that cannot be filled says "not determined" with its reason
   (knowledge not held, not read, not in the input: the first that holds
   is given); a descriptor whose knowledge is not held shows a stand-in
-  instead, only in a release shipped with that knowledge gap named. The
+  instead, only in a release shipped with that knowledge gap named; a
+  side of an action that crosses hosts shows `?` instead, its reason in
+  the row's caveats (amended 2026-12-08, ADR 0011). The
   result block gives the graded lines first, then information lines
   for the host with its host basis, the knowledge gaps and the caveats.
   The Warnings section lists each caveat with its row count, host bases

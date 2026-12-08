@@ -360,7 +360,9 @@ What the analyser writes where it cannot establish a value, always
 with its reason: the knowledge it needs is not held, what would show
 it was found but not read or was unreadable, or the input does not
 show it. It is never a guess and never left empty. A descriptor whose
-knowledge is not held is shown by its stand-in instead.
+knowledge is not held is shown by its stand-in instead. A side of an
+action that crosses hosts is shown as `?` instead, its reason in the
+row's caveats.
 
 **Knowledge gap**:
 Knowledge a release's design needs that was not held when the release
@@ -475,6 +477,19 @@ periods.
 **Examined host**:
 The one Windows machine whose artefacts a run reads.
 _Avoid_: analysed host, target, endpoint, machine (alone)
+
+**Source host** *(provisional)*:
+The host an action that crosses hosts comes from.
+_Avoid_: SRC, origin, client
+
+**Destination host** *(provisional)*:
+The host an action that crosses hosts is carried out on.
+_Avoid_: DEST, target, server
+
+**Remote host** *(provisional)*:
+Of a logon session on the examined host, or an action that crosses
+hosts with the examined host on one side, the host on the other side.
+_Avoid_: peer, other end
 
 **Analysis machine**:
 The Windows machine a run executes on, where the tools are installed.
@@ -640,9 +655,10 @@ is.
 - What a filter leaves out is never a drop, and a feature taken out of
   the analyser is "removed", never dropped.
 - The console header's Host and Account fields name the analysis
-  machine and the account the run executes as; the timeline's Host and
-  Account columns name the examined host and the accounts its records
-  name.
+  machine and the account the run executes as; the timeline's Host
+  column names the examined host, or the source host and destination
+  host of an action that crosses hosts, and its Account column the
+  accounts its records name.
 - "Timeline" alone is the analyser's output; the Windows artefact is
   always "Windows Timeline".
 - "Session" never stands alone: an active window is not a logon
