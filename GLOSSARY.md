@@ -523,6 +523,19 @@ A run given any parameter bar the ones that only choose how its output
 looks; it never asks the analyst anything, and needs its input given.
 _Avoid_: unattended run, command-line run, batch mode
 
+**Display**:
+The full-screen view a run shows from its first question to its last
+frame where a terminal that takes VT sequences reads its output: its
+questions, its settings, its progress, what the collection holds, its
+warnings and failures, and its counts. It never shows rows.
+_Avoid_: dashboard, live view, TUI, interactive mode
+
+**Line mode**:
+The run's output as lines that scroll (its questions, step lines,
+Warnings, counts and result block), used where the display is not:
+off a terminal, without VT, or when asked for.
+_Avoid_: plain mode, fallback, text mode
+
 **Refusal**:
 The analyser declining a run before any analysis, because of how it
 was called or of the input given (what it holds, or where it is): a

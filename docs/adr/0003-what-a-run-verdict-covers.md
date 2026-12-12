@@ -143,6 +143,10 @@ cannot be filled says so. The rule itself is unchanged.
   each descriptor stand-in in use (its row count also on the
   knowledge-gaps information line), and the other entries decided for
   intake; the overview lists the rest. A Warnings entry never changes the verdict.
+  Just before the result block, in every mode, the console gives the
+  run's counts as the overview counts them: the timeline's rows, the
+  rows known-bad and the rows in each Priority category; they are
+  shown, never graded (amended 2026-12-12).
 
 ### Consequences
 
