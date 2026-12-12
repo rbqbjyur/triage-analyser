@@ -283,15 +283,16 @@ the row (amended 2026-12-08).
 - **The accounts output** has one row per active window and one per host
   power period, a `Kind` column telling them apart, sorted by start,
   with the fields Window (`W1`, `W2`, ...), Kind, Account, Logon
-  session, Logon kind, Remote host, Start, Start because, End, End
-  because, Duration, Caveats and Source. Remote host is a logon
-  session's other side in the form `Host` gives it, empty for a local
-  logon session, and `?` with a caveat for a remote one whose records
-  do not name it (amended 2026-12-08). An active window opens at a
-  logon, unlock, resume, reconnect or switch back, and closes at a lock,
-  sleep or hibernate, disconnect, switch away, logoff, shutdown or
-  crash; a reconnect starts a new active window in the same logon
-  session. With no closing record, an active window ends at the next
+  session, Logon kind, Source host, Start, Start because, End, End
+  because, Duration, Caveats and Source. Source host is the host the
+  action that began a logon session came from, in the form `Host` gives
+  it, empty for a local logon session, and `?` with a caveat for a
+  remote one whose records do not name it (amended 2026-12-08; the
+  column renamed from Remote host, amended 2026-12-12). An active
+  window opens at a logon, unlock, resume, reconnect or switch back, and
+  closes at a lock, sleep or hibernate, disconnect, switch away, logoff,
+  shutdown or crash; a reconnect starts a new active window in the same
+  logon session. With no closing record, an active window ends at the next
   shutdown, boot or sleep the input shows; with none, its end is not
   determined and it runs to the input's last record for attribution,
   saying so; likewise with no opening record. Every logon session opens
