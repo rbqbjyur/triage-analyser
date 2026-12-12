@@ -88,10 +88,14 @@ Windows 11 with Windows PowerShell 5.1:
   time; the run log says which were compiled and which were already
   loaded.
 - A helper is added only where a measurement shows PowerShell falls
-  short. Reading the tools' JSON output stays in PowerShell unless a
-  measurement against the analyser's speed target shows it falls
-  short; a compiled reader that filters lines before parsing them has
-  not been measured.
+  short. There is no timed target to measure against (amended
+  2026-12-12): the time a step takes is weighed against what a first
+  responder would spend doing the same work by hand, and a helper is
+  worth it where it cuts the responder's wait, not where it saves
+  time nobody would notice. Reading the tools' JSON output stays in
+  PowerShell: a compiled reader that parses every line was 12.6 %
+  faster (table above); one that filters lines before parsing them
+  has not been measured.
 - A run whose helpers can't be compiled, or whose PowerShell language
   mode is not FullLanguage, stops with the cause named.
 - Each run records the script's own SHA-256 beside its version. With
