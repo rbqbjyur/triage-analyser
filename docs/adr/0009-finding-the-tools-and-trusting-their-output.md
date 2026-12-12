@@ -175,9 +175,11 @@ time on provenance alone.
   network attempts is checked for each tool, and the build's tests
   check that it changes none of a tool's outputs.
 - **Hashing.** The input is checked once, at intake (ADR 0002), unless
-  the analyst skips that check (below). An extracted collection with
-  no reference hash has only the files the run reads compared with
-  their manifest rows, once, as staged; nothing else in it is hashed.
+  the analyst skips that check (below). Nothing in an extracted
+  collection is hashed (amended 2026-12-12: the files the run read were
+  compared with their manifest rows as staged); the entries extracted
+  from a zip with no reference hash are checked against their CRC-32
+  as they are written (ADR 0002).
   The analyser's outputs are not hashed, and the run folder holds no
   list of hashes: the filters, the batch file and the case indicator
   copy are still written there, so a run can be repeated, and the

@@ -598,15 +598,19 @@ The analyser's own plain-text log of one run, kept with its outputs.
 _Avoid_: run record, the collector's log
 
 **Working folder**:
-The folder the analyser makes for one run to hold the evidence files it
-places there for its tools.
+The folder the analyser makes for one run, in the system's temporary
+folder, to hold the evidence files it extracts from a zip for its tools
+and the few it copies; removed at the end of the run. Only the run
+folder is kept.
 _Avoid_: temp folder, scratch folder
 
 **Staging**:
 Making an evidence file ready for a tool, with its source path recorded
-against it where one is known: placing it in the working folder (taken
-from a zip, unwrapped or copied), or giving the tool the file where it
-is.
+against it where one is known: giving the tool the file where it is
+(the usual case), extracting a zip's entry into the working folder
+under its path and name in the zip, or, only where a tool cannot read
+the file as stored, copying it there (a hive to be read without its
+transaction logs, a name the tool does not accept).
 
 ## Relationships
 

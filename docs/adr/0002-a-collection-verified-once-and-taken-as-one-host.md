@@ -11,8 +11,9 @@ This decision is for the analyser's planned pipeline, in work and not
 yet released. It reads one host's triage collection a run: a
 collector's zip or its split zip's volumes with the collector's log,
 an extracted collection, a Velociraptor or KAPE collection, a mounted
-image, or loose files. It extracts only the files its tools need into
-a working folder of its own and runs Eric Zimmerman's tools over them.
+image, or loose files. It runs Eric Zimmerman's tools over the files
+they need: those on disk where they are, a zip's entries extracted into
+a working folder of its own (amended 2026-12-12).
 
 Two questions decide what intake costs and what an analyst can rely
 on afterwards:
@@ -41,6 +42,9 @@ Verification:
   of the Warnings section, rather than stop.
 - For an extracted collection, which nothing vouches for: check
   nothing, and report it unverified.
+- For a zip with no reference hash: check each entry extracted against
+  the CRC-32 the zip stores for it, or test the whole zip once, or
+  check nothing (added 2026-12-12).
 
 The host:
 
@@ -66,8 +70,14 @@ looked for beyond what the run meets; hash an input only to compare it
 with a hash the collector recorded, because the analyser verifies what
 it was given and does not begin a chain of custody of its own; stop on a
 mismatch, because the fix for a bad zip is to fetch it again, and
-nothing inside it can vouch for it; check an extracted collection's
-files as they are read, because that is the one check it offers; and
+nothing inside it can vouch for it; read an extracted collection as
+it is, unchecked, because a manifest in the same folder vouches for
+nothing and comparing with it is a second read of the analyst's own
+copy (amended 2026-12-12: its files were compared with the manifest as
+they were read); check each entry extracted from a zip with no
+reference hash against its CRC-32, because that is computed on bytes
+already in hand, while a test of the whole zip reads every entry,
+those the run does not need too (added 2026-12-12); and
 take the input as one host unless something shows otherwise, because
 the pipeline reads one collection a run, attribution needs a single
 host, and the people who run it do not mix hosts' artefacts in one
@@ -82,7 +92,7 @@ inside it, as the analyst's own retrieval.
   the volumes the log lists; otherwise it is refused before analysis,
   naming the volume.
 - The analyst may skip the hash checks, the zip's or each volume's
-  against the log and the manifest compare below, by a parameter, for
+  against the log, by a parameter, for
   results before the input is verified; a split zip is still refused
   when it is not complete or not in order. The run is then labelled
   not verified and gives WARN (amended 2026-12-07, ADR 0009).
@@ -98,28 +108,32 @@ inside it, as the analyst's own retrieval.
   by path, size and times. Volumes that do carry a hash are still
   checked against it. A log that names no hash for the zip is not tied
   to it: nothing from it is used for the host or the version, and it is
-  named in Warnings.
+  named in Warnings. Each entry the run extracts from such a zip is
+  checked against the CRC-32 the zip stores for it, on the bytes as
+  they are written, with no second read; an entry that fails is not
+  read, fails processing, and is named in Warnings. A verified zip's
+  entries are not checked (amended 2026-12-12).
 - An extracted collection with no reference hash has nothing that
   vouches for it (a Velociraptor or KAPE collection whose own records
-  hold one: below). Each file
-  the run reads is compared once with its manifest row's SHA-256 as it
-  is staged; a file whose hash differs, or that has no row, fails the
-  check: it is not read, and is named in Warnings. The collection stays
-  unverified, "manifest only", since the manifest sits in the same
-  folder.
+  hold one: below). It is read as it is, where it is, not hashed, and
+  reported as unverified, "no reference hash" (amended 2026-12-12: each
+  file the run read was compared with its manifest row's SHA-256, the
+  collection "manifest only"; a manifest in the same folder vouches
+  for nothing, and the compare was a second read of the analyst's own
+  copy).
 - A Velociraptor or KAPE collection is checked once against its own
   records, as a latro collection is: a SHA-256 those records hold
   outside the files it covers is a reference hash, so the collection
   is verified or fails the check. Where they hold per-file hashes
-  inside the collection only, an extracted one is "manifest only",
-  each file the run reads compared with its hash as it is staged, and
-  a zipped one is read as it is, "no reference hash", with no per-file
-  compare; with neither, it is "no reference hash". Only in a release
+  inside the collection only, or none, it is read as it is, "no
+  reference hash", with no per-file compare (amended 2026-12-12). Only in a release
   shipped without knowing what those records hold is such a collection
   unverified for that reason, "the collector's records not held"
   (amended 2026-11-26). A mounted image is read unverified,
-  "not verified by the analyser": verifying the image is left to the
-  imager's own tools.
+  "not verified by the analyser", as it is mounted, with no check that
+  the mount is read-only: verifying the image, and how it is mounted,
+  are left to the analyst and the imager's own tools (amended
+  2026-12-12).
 - Loose files are not hashed and are unverified, "no reference hash". A
   loose file that shares a name with a file in the collection is hashed
   against that file's manifest hash, to find a duplicate.
@@ -142,10 +156,12 @@ inside it, as the analyst's own retrieval.
   log, and is only as good as that log: a zip and a log changed
   together before intake still agree. A verified zip's entries are not
   checked against their manifest rows, and a fault in extraction or a
-  change after intake, to the zip or to a staged copy, is not looked
-  for.
-- An input no reference hash vouches for is hashed only where a
-  manifest row gives a hash to compare with, and the run's record
+  change after intake, to the zip or to an extracted entry, is not
+  looked for.
+- An input no reference hash vouches for is hashed only to find a loose
+  file that duplicates a collection's file; a zip of that kind is
+  checked entry by entry against its own CRC-32, which shows damage,
+  not a change made with care, and the run's record
   names it by path, size and times, so it cannot later show which
   bytes it read; that is left to the analyst's own custody of the
   input.
@@ -156,5 +172,6 @@ inside it, as the analyst's own retrieval.
   as from one host. Where their host names differ, the
   difference is shown in Warnings; the rows are not split.
 - An extracted collection with no reference hash, or loose files, can
-  never be reported as verified: what they agree with is a record
-  nothing vouches for, or nothing at all.
+  never be reported as verified: nothing vouches for them. A file
+  changed in an extracted collection after collection is not found by
+  the analyser (amended 2026-12-12).
