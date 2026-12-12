@@ -41,6 +41,16 @@ Calc 26.8.3, on Windows 11:
   in an ODS cell copied out of Calc as U+0001. Its CSV import, with
   the character set left at Automatic, read UTF-8 without a byte order
   mark as ISO-8859-1.
+- In LibreOffice Calc 26.8.3.1, run headless on Linux (amended
+  2026-12-12): a sheet holds at most 1,048,576 rows, and rows past
+  that were dropped on load without a message; a date-time cell keeps
+  about six fraction digits of a second at today's dates and shows at
+  most five, rounded; a cell of 99,005 characters was kept whole,
+  though Calc shows at most 32,767 characters of a cell; a row is at
+  most 115.596 cm high, about 255 lines at the default font; a sheet
+  at the row limit, each row two lines, loaded and exported in 63.0 s
+  with row heights left to Calc and 18.4 s with heights written in the
+  file.
 
 An examiner will ask:
 
@@ -85,6 +95,22 @@ ODS:
 - One workbook holding every output.
 - One file per output.
 - Two workbooks: the outputs an analyst reads, and the noise files.
+
+An ODS sheet with more rows than Calc opens (amended 2026-12-12):
+
+- Further sheets in the same workbook.
+- The output's rows in the CSV only.
+- The ODS form refused for that output.
+
+Times in ODS (amended 2026-12-12):
+
+- Text, as in the CSV.
+- Date-time cells, cut to what Calc shows exactly.
+
+ODS row heights (amended 2026-12-12):
+
+- Optimal, every line of Details shown.
+- Written by the analyser, as many lines as Details has up to four.
 
 A time stated in a zone other than UTC:
 
@@ -138,7 +164,9 @@ names only; no byte order mark; colour on the Tactics and Priority
 cells, the tactic the action serves; an action that crosses hosts as
 source and destination, each side by every name and address its
 records give, a side they do not name as `?` with its reason in
-Caveats (amended 2026-12-08). Because the timeline is read
+Caveats (amended 2026-12-08); in ODS, further sheets past Calc's row
+limit, times as date-time cells, and rows of up to four lines
+(amended 2026-12-12). Because the timeline is read
 first in Timeline Explorer, where the grid shows a row's first line
 and the details pane is where a long value is read; because Source is a
 quick reference an analyst reads in passing, as a report would cite it,
@@ -165,7 +193,17 @@ values are written as the records give them, since a lookup made at
 analysis time says what a name resolves to then, not when the action
 happened. An unnamed side is a mark rather than the full token because
 `Host` is a narrow column read at a glance, and the reason is kept on
-the row (amended 2026-12-08).
+the row (amended 2026-12-08). In ODS, rows past Calc's limit go on in
+further sheets because Calc drops them silently and every row must
+stay in the form the analyst chose; times are date-time cells so that
+Calc filters and compares them as times, cut to five digits so that
+what it shows is the CSV's value less its last two digits, never a
+rounded one; and rows are at most four lines high so that the sheet
+scrolls as a table, the full value staying in the cell for search,
+filter and copy, and because Calc otherwise works out every row's
+height each time the file opens. The noise workbook is kept for
+searching, not reading, so it takes no time on row heights or colour
+(amended 2026-12-12).
 
 - **Columns**, in order: `Time (UTC)`, `Time (host local)`, `Priority`,
   `Host`, `Account`, `Attribution`, `Tactics`, `Descriptor`, `Details`,
@@ -260,9 +298,34 @@ the row (amended 2026-12-08).
     folder, and its line, row or item).
   - ODS with `-Ods`: `<host>_noctuary.ods`, sheets Overview, Timeline
     and Accounts; `<host>_noise.ods`, sheets Noise and Accounts noise.
-    Each line of Details is its own paragraph, rows at optimal height,
-    every cell text and never a formula, and a tab written as four
-    spaces.
+    Each line of Details is its own paragraph, and a tab written as
+    four spaces (amended 2026-12-12 from here):
+    - Cells: `Time (UTC)` and the accounts output's Start and End are
+      date-time cells, written cut to five fraction digits with no
+      zone, shown as `YYYY-MM-DD"T"HH:MM:SS.00000"Z"`; a "not
+      determined" token or a time of unknown zone in those columns
+      stays text. The overview's Count is a number. Every other cell
+      is text, and no cell is a formula or a link.
+    - Rows: on the Overview, Timeline and Accounts sheets, a row is as
+      high as its Details' lines, wrapped at the column's width, up to
+      four lines, its height written in the file; the full value is in
+      the cell. The Noise and Accounts noise sheets have one-line rows
+      and no wrap. Where a Details passes 32,767 characters, which
+      Calc does not show whole, the overview counts such rows and the
+      run log lists each by its time and Source.
+    - A sheet whose rows pass Calc's 1,048,576, header included, goes
+      on in further sheets in the same workbook (`Timeline (2)`,
+      `Noise (2)`), in order, each with the header; the run log and
+      the overview name each.
+    - Every sheet opens with its header row frozen and filter buttons
+      on it; columns have fixed widths, Descriptor and Details the
+      widest; the cells' language is none, so no spell check marks
+      them; the font is fixed so that a line's height is known.
+      `<host>_noctuary.ods` opens on Overview, `<host>_noise.ods` on
+      Noise. No sheet is protected.
+    - The workbook's metadata names the analyser and its version, the
+      creation time in UTC and a title naming the host and the
+      workbook, and no person or account.
 - **Names.** The run folder is `noctuary_<yyyyMMddTHHmmss>Z` in the
   output parent. The outputs are `<host>_timeline`, `<host>_noise`,
   `<host>_accounts`, `<host>_accounts-noise` and `<host>_overview`, the
@@ -342,9 +405,10 @@ the row (amended 2026-12-08).
     default layouts for the timeline and the noise file; the accounts
     outputs have none. A CSV opened without the plugin has no colour,
     and the analyser ships no global rules.
-  - In ODS the Timeline and Noise sheets carry the same colours as
+  - In ODS the Timeline sheet carries the same colours as
     standard ODF conditional styles, with fixed cell fills where Calc
-    does not apply them; the Overview and Accounts sheets have none.
+    does not apply them; the Overview and Accounts sheets and the
+    noise workbook have none (amended 2026-12-12).
   - The CSV, the JSON Lines form, the run log and the overview carry no
     colour. The README gives the legend: each colour, its word and its
     RGB value. The colours themselves are not contract.
@@ -373,6 +437,11 @@ the row (amended 2026-12-08).
   so.
 - With `-NoCsv -Ods`, the noise files are only in ODS, which a text
   search cannot read.
+- In ODS, a Details of more than four lines shows its first four in
+  the sheet, the rest held in the cell; a time shows to ten
+  microseconds, the CSV and JSON Lines forms keeping all seven digits;
+  an output past Calc's row limit is read across further sheets, which
+  a sort or filter covers one at a time (amended 2026-12-12).
 - Calc's import, with the character set left at Automatic, misread the
   CSV's UTF-8 in the project's test, so UTF-8 is to be chosen in its
   import dialog, and cells imported as text; the README is to say so
