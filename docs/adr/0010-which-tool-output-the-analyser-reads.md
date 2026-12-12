@@ -61,8 +61,10 @@ EvtxECmd's recovery of records from a log's cleared chunks and slack:
 ## Decision Outcome
 
 Chosen options: JSON wherever it carries everything the analyser
-needs, CSV otherwise; literal separators, invariant mode and only the
-tested time form for CSV (amended 2026-12-12: invariant mode added);
+needs, CSV otherwise; invariant mode and only the tested time form,
+`yyyy-MM-ddTHH:mm:ss.fffffff`, for CSV (amended 2026-12-12: invariant
+mode added, and the literal separators of the form first chosen
+dropped);
 keep only the form read; recover event log records. Because
 the JSON forms write each time with `Z`, where the CSV forms of the
 same tools write the same instants with no marker and in the analysis
@@ -78,14 +80,20 @@ see.
 - **JSON read.** EvtxECmd's plain JSON (not its full JSON form, which
   names no log and carries no recovered marker), RECmd's batch JSON,
   and the JSON of MFTECmd, PECmd, LECmd, JLECmd, SBECmd,
-  RecentFileCacheParser and SQLECmd. JLECmd's inputs are staged so
-  that no two give the same output name: in the project's tests a
+  RecentFileCacheParser and SQLECmd. JLECmd's inputs whose names
+  repeat go to separate runs, each read where it is, so that no two
+  give the same output name (amended 2026-12-12: it read "are staged
+  so that no two give the same output name"): in the project's tests a
   second file of the same name was written over the first. The tests
   compared the two forms in part (some columns, or the first rows of
   a file); that each JSON form carries every value the analyser needs
   is still to be shown for each tool before it is relied on. A `Z`
   marks what the tool writes, not a basis: whether a time counts as
-  UTC is still ADR 0001's, as for any tool's time.
+  UTC is still ADR 0001's, as for any tool's time. One exception is
+  known: SQLECmd's JSON over the Windows Timeline database wrote the
+  analysis machine's local time with no marker in the project's test
+  (added 2026-12-12); how it is read is decided with the release that
+  reads it.
 - **CSV read.** AppCompatCacheParser, RBCmd, AmcacheParser, SrumECmd,
   SumECmd and WxTCmd, which write no JSON. Each runs in .NET's
   invariant globalisation mode (ADR 0009), and where it takes a time

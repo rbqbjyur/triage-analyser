@@ -87,6 +87,9 @@ cannot be filled says so. The rule itself is unchanged.
     it, or reports it unreadable and takes nothing from it; and where
     the analyst chose to go on without a tool the input needed, its
     files not read at the analyst's request (amended 2026-12-07, ADR
+    0009); and where a hive its header shows dirty is read without its
+    transaction logs, which are not in the input: a part read, the one
+    thing a collection lacks that is graded (amended 2026-12-12, ADR
     0009).
   - FAIL on a processing error: a tool's run failed or its output
     could not be read; a file the analyser could not read, extract or

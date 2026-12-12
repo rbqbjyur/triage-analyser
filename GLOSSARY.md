@@ -258,13 +258,11 @@ for it. A split zip is verified only when every volume is.
 **Unverified**:
 Said of a collection or loose file that no reference hash vouches for
 at intake, always with its reason: no reference hash (a zip without
-one, loose files, a split zip with a volume lacking one), manifest
-only (an extracted collection with no reference hash, whose files are
-compared with per-file hashes held inside it, which nothing vouches
-for), not verified by the analyser (a mounted image), the collector's
-records not held (where what a collector's own records hold is a
-knowledge gap), or intake not checked (skipped at the analyst's
-request).
+one, loose files, a split zip with a volume lacking one, an extracted
+collection, whatever per-file hashes it holds inside it), not verified
+by the analyser (a mounted image), the collector's records not held
+(where what a collector's own records hold is a knowledge gap), or
+intake not checked (skipped at the analyst's request).
 
 **Check**:
 One named thing a run establishes, with a status of its own.
@@ -273,8 +271,8 @@ _Avoid_: test
 **Fails the check**:
 Said of what disagrees with the record it is compared against: a zip
 or volume against its reference hash, a split zip against the volumes
-its log lists, an extracted collection's file against its manifest
-row.
+its log lists, an entry of a zip with no reference hash against its
+CRC-32.
 
 **Not passed**:
 Said of a check that could not establish what it checks, whatever the
@@ -579,9 +577,10 @@ _Avoid_: super-timeline, merged timeline, unified timeline, report
 
 **Overview**:
 The analyser's output that sums up one run for the analyst: the host
-facts, its rows counted by priority, the case indicators matched and
-not matched, the DFIQ part, what the run read, verified, could not
-read and does not know, and what its noise rules dropped.
+facts, its rows counted, as known-bad and by priority, the case
+indicators matched and not matched, the DFIQ part, what the run read,
+verified, could not read and does not know, and what its noise rules
+dropped.
 _Avoid_: summary, report
 
 **Run folder**:
@@ -656,7 +655,8 @@ transaction logs, a name the tool does not accept).
   analysed and the verdict is FAIL (a zip's or volume's hash), the
   input is refused and the verdict is STOPPED (a split zip not
   complete and in order; likewise two collections in one input), or
-  one file is left unread (an extracted collection's file).
+  one file is left unread and processing fails (an entry of a zip
+  with no reference hash failing its CRC-32).
 - STOPPED covers a run refused before it began as well as one cut off
   before its work was done; a hash mismatch is FAIL, never STOPPED.
 - "Verified" and "unverified" are said only of what is given at intake,
