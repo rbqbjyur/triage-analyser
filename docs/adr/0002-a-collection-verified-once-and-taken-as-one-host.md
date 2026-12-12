@@ -97,11 +97,12 @@ inside it, as the analyst's own retrieval.
   when it is not complete or not in order. The run is then labelled
   not verified and gives WARN (amended 2026-12-07, ADR 0009).
 - A verified zip is taken as written. Each entry the run reads takes
-  its source path from its row in the collector's manifest
-  (`collection.csv`); an entry it reads with no row, or a row it needs
-  whose entry is not in the zip, is named in the Warnings section when
-  met. A row that records a file the collector could not write is a
-  collection gap, reported as one with the collector's outcome.
+  its source path from its manifest row (the collector's
+  `collection.csv`); an entry it reads with no manifest row, or a
+  manifest row it needs whose entry is not in the zip, is named in the
+  Warnings section when met. A manifest row that records a file the
+  collector could not write is a collection gap, reported as one with
+  the collector's outcome.
 - With no reference hash (no log, a log that names no hash, a hash the
   collector could not calculate), the zip is read as it is, not hashed,
   and reported as unverified, "no reference hash"; the run log names it
