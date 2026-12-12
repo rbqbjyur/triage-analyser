@@ -478,18 +478,14 @@ periods.
 The one Windows machine whose artefacts a run reads.
 _Avoid_: analysed host, target, endpoint, machine (alone)
 
-**Source host** *(provisional)*:
-The host an action that crosses hosts comes from.
-_Avoid_: SRC, origin, client
+**Source host**:
+The host an action that crosses hosts comes from. Of a logon session
+on the examined host, the host the action that began it came from.
+_Avoid_: SRC, origin, client, remote host, peer, other end
 
-**Destination host** *(provisional)*:
+**Destination host**:
 The host an action that crosses hosts is carried out on.
 _Avoid_: DEST, target, server
-
-**Remote host** *(provisional)*:
-Of a logon session on the examined host, or an action that crosses
-hosts with the examined host on one side, the host on the other side.
-_Avoid_: peer, other end
 
 **Analysis machine**:
 The Windows machine a run executes on, where the tools are installed.
