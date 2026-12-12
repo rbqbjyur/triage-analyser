@@ -105,8 +105,8 @@ see.
 - **Recovered event log records.** EvtxECmd runs with record recovery.
   A recovered record's row says that it was recovered and how, as the
   tool reports it: from a cleared chunk, from slack, or after an
-  error. What it costs is measured against the analyser's speed
-  target; it is not left out to save time.
+  error. What it costs is measured; it is not left out to save time
+  (the analyser has no timed target: ADR 0007, amended 2026-12-12).
 - **Console logs.** A tool's own console-log file is not part of its
   native output: ADR 0009 turns it off where the tool allows, and it is
   never read.
