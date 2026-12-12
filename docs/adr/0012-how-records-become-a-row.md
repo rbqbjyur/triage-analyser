@@ -152,8 +152,11 @@ repeat on most rows and give the analyst nothing to act on.
 ### Consequences
 
 - A release joins only the actions whose relations the knowledge base
-  states; records of other actions stay in rows of their own, and the
-  release names what it lacks.
+  states; records of other actions make a row only where they are on
+  their own a complete foundational set, the rest are counted as not
+  in a row, with the reason (ADR 0003), and the release names what it
+  lacks (amended 2026-12-12: it read "records of other actions stay in
+  rows of their own").
 - A wrong join could put another action's values on a row; the
   knowledge base's research, with scenarios run where data is needed,
   is what stands against it, and the JSON Lines form lists every

@@ -56,9 +56,11 @@ column as if it were known.
   analyser's own test, not yet reviewed, naming it. Outside those limits
   the time is treated as of unknown zone.
 - A time with no such basis is still placed, written as the tool gave
-  it, unconverted and without a trailing `Z`, and marked on its row as
-  of unknown zone, naming the output. The Warnings section lists
-  each such output with its row count, and the overview counts these
+  it, unconverted and without a trailing `Z` (its value as the tool
+  gave it, in the timeline's one form: amended 2026-12-12, ADR 0011),
+  and marked on its row as of unknown zone, naming the output. The
+  Warnings section lists each such output with its row count, and the
+  overview counts these
   rows apart.
 - A time the knowledge base states is in the examined host's local
   time, or in the analysis machine's, has that zone as its basis. It

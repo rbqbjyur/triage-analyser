@@ -11,7 +11,10 @@ This decision is for the analyser's planned pipeline, in work and not
 yet released. An analyst may give a run a date window, an optional
 start and end in UTC, to limit the run to what falls between them.
 Each Eric Zimmerman tool is run only for what the timeline needs,
-filtered by the tool itself where it can; what a tool writes for its
+filtered for it by the tool itself or by the analyser after an
+unfiltered run, whichever is faster end to end, as measured on a
+preview build that can run either way (amended 2026-12-12: it read
+"filtered by the tool itself where it can"); what a tool writes for its
 run is kept and never trimmed (not hashed: amended 2026-12-07, ADR
 0009). This decision has the analyser apply the date window after
 every run, whether or not the tool filtered. Several things make a
@@ -40,8 +43,9 @@ date window harder than a comparison of two times:
 
 Chosen option: the analyser applies the date window itself after every
 run, and a tool's own date filter is used only where it keeps every
-record the date window would keep; a time not known to be UTC is kept
-on the margin of UTC-12:00 to UTC+14:00. Because a tool's filter that
+record the date window would keep (and is the faster: amended
+2026-12-12); a time not known to be UTC is kept on the margin of
+UTC-12:00 to UTC+14:00. Because a tool's filter that
 compares another time, or the same time in an unknown zone, can leave out records that fall inside the date window, and nothing in the kept native
 output would show it; and because comparing a time of unknown zone as
 UTC can leave out records hours inside the date window, while never

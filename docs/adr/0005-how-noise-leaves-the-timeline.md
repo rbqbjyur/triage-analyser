@@ -65,7 +65,9 @@ reach.
   of those records".)
   Each condition is one comparison from a closed list of literal forms
   (equals, one of a set, starts with, ends with, a number at most or at
-  least); no pattern language is used, and no other program's rule
+  least), the same list known-bad's conditions use, a form added to it
+  by name when a condition needs one (amended 2026-12-12, ADR 0008); no
+  pattern language is used, and no other program's rule
   language is emulated. A condition on a value the row values lack is
   not met, so the row is kept.
 - Where the knowledge states a count, a rule carries it as a bound:

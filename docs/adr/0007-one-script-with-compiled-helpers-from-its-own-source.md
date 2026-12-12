@@ -12,10 +12,12 @@ yet released. The analyser is a Windows PowerShell 5.1 script run on
 an examiner's analysis machine, where the Eric Zimmerman tools it runs
 are already installed. It carries its code and the tables that hold
 its knowledge. Some of its work PowerShell alone does too slowly or
-could not be made to do: checking the CRC-32 of every entry in a
-collection's zip, and reading a zip split into volumes without first
-joining them into one file on disk. An examiner will ask what code a
-run executed and whether it can be read; a contributor will ask why
+could not be made to do: checking the CRC-32 of each entry extracted
+from a zip with no reference hash (ADR 0002; amended 2026-12-12: it
+read "of every entry in a collection's zip"), and reading a zip split
+into volumes without first joining them into one file on disk. An
+examiner will ask what code a run executed and whether it can be
+read; a contributor will ask why
 the tables are not in data files, and why a PowerShell tool compiles
 C#.
 

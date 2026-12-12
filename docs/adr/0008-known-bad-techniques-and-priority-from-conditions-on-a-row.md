@@ -73,7 +73,8 @@ knowledge is but how likely this particular thing is to be a tell.
   row (ADR 0005). The conditions use one closed list of literal forms,
   those the knowledge base's conditions need, applied by the same
   evaluator as the noise rules; no pattern language is used, and no
-  other program's rule format is emulated. Noise rules keep their forms.
+  other program's rule format is emulated. Noise rules use the same
+  list (amended 2026-12-12: it read "Noise rules keep their forms").
 - A program is matched by its name, never by a file hash: it is as
   noteworthy in every artefact that names it as in one that records its
   hash.
@@ -113,7 +114,9 @@ knowledge is but how likely this particular thing is to be a tell.
   analyst reads first on a row, so the match shows there and not only in
   a column of its own. It is not repeated in the Warnings section: a
   match is a lead in the evidence, not a doubt about the run's results.
-- The overview gives the number of rows in each priority category, "not
+- The overview gives the number of rows on the timeline, the number of
+  known-bad rows (added 2026-12-12: the console's counts are taken from
+  these, ADR 0003), the number of rows in each priority category, "not
   stated" among them, each case indicator matched, with its number of
   rows, and each not matched, and what was searched: what the run made
   rows of, within the date window (ADR 0004), not the whole collection.

@@ -166,7 +166,10 @@ time on provenance alone.
   output path the run gives a tool may name a staged input or lie in a
   folder that holds one. No tool is started without its input option,
   so none reads the live analysis machine instead, and the run log
-  records each command line.
+  records each command line. A tool that takes a folder for its own
+  temporary copies of the evidence (`--temp`) is given one under the
+  run's working folder, removed with it: without it, several write
+  such copies into their own install folder (added 2026-12-12).
 - **The network.** Each tool process is started with
   `Exceptionless__Enabled=false` in its own environment, never in the
   machine's, to turn off its error reporting, since an error report
@@ -178,10 +181,12 @@ time on provenance alone.
   `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` in its own environment,
   .NET's invariant globalisation mode, so that what a tool writes does
   not depend on the analysis machine's culture: the analyst reads
-  ISO 8601 times on a UTC timeline wherever the analysis is done; the
-  run log records it (added 2026-12-12; the times read: ADR 0010). The
-  tools still read artefacts written under any culture: what they parse
-  is theirs.
+  ISO 8601 times on a UTC timeline wherever the analysis is done (a
+  tool that writes the analysis machine's local time, as SQLECmd's JSON
+  over the Windows Timeline database does, is not changed by it: ADR
+  0010; added 2026-12-12); the run log records it (added 2026-12-12;
+  the times read: ADR 0010). The tools still read artefacts written
+  under any culture: what they parse is theirs.
 - **Hashing.** The input is checked once, at intake (ADR 0002), unless
   the analyst skips that check (below). Nothing in an extracted
   collection is hashed (amended 2026-12-12: the files the run read were
