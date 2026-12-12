@@ -60,9 +60,9 @@ cannot be filled says so. The rule itself is unchanged.
   - PASS where the collection matches its reference hash: the zip's,
     each split volume's, or one a Velociraptor or KAPE collection's own
     records hold outside the files it covers.
-  - WARN where it cannot be verified: no reference hash, an extracted
-    collection checked only against per-file hashes held inside it, a
-    mounted image, loose files, or, in a release shipped without
+  - WARN where it cannot be verified: no reference hash (an extracted
+    collection among them, whatever per-file hashes it holds inside it:
+    amended 2026-12-12), a mounted image, loose files, or, in a release shipped without
     knowing what a collector's own records hold, that collector's
     collection. The run still processes everything it can. No
     confirmation is asked, since an unverifiable input is not a mode
@@ -90,14 +90,21 @@ cannot be filled says so. The rule itself is unchanged.
     0009).
   - FAIL on a processing error: a tool's run failed or its output
     could not be read; a file the analyser could not read, extract or
-    stage; a file that fails its manifest check (it is not read, and
-    the run goes on); counts that do not reconcile; an output not
+    stage; a zip entry that fails its CRC-32 check, in a zip with no
+    reference hash (it is not read, and the run goes on: amended
+    2026-12-12, which drops the manifest check that stood here); a
+    listing in the input that cannot be read (a folder, a zip's
+    directory) where a file the release reads could be, named in
+    Warnings and among the files not read, the run going on (amended
+    2026-12-12); counts that do not reconcile; an output not
     written; and a tool output of an untested form, whose rows are not
     read (amended 2026-12-07, ADR 0009: a tool the run needs that is
     not found stops the run unless the analyst goes on without it).
 - The verdict is PASS only when both checks pass, WARN when the worse
   is WARN, FAIL when either fails. Exit codes: 0 PASS, 1 WARN, 2 FAIL,
-  3 STOPPED (a fatal error, Ctrl+C where it can be caught, or the loose
+  3 STOPPED (a fatal error, a write that fails for lack of space among
+  them, naming the tool: amended 2026-12-12; Ctrl+C where it can be
+  caught, or the loose
   fallback's index reaching its limit, which stops the run before
   analysis; every later check not run; a tool the input needs not
   found, unless the analyst goes on without it: amended 2026-12-07,
@@ -117,7 +124,11 @@ cannot be filled says so. The rule itself is unchanged.
     quoted, where a manifest row exists for the file; in-scope
     artefacts the release does not read are listed as "not read by this
     release";
-  - the knowledge gaps met, the caveats and the host facts.
+  - the knowledge gaps met, the caveats and the host facts;
+  - free space below the rough threshold the release sets, on the
+    working folder's or the run folder's volume: a Warnings line; a
+    prompted run also shows the free space and asks whether to go on
+    (amended 2026-12-12).
 
   A cell that cannot be filled says "not determined" with its reason
   (knowledge not held, not read, not in the input: the first that holds
