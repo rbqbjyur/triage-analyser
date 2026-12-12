@@ -174,6 +174,14 @@ time on provenance alone.
   option for it is known. Whether the setting stops every tool's
   network attempts is checked for each tool, and the build's tests
   check that it changes none of a tool's outputs.
+- **The culture.** Each tool process is also started with
+  `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` in its own environment,
+  .NET's invariant globalisation mode, so that what a tool writes does
+  not depend on the analysis machine's culture: the analyst reads
+  ISO 8601 times on a UTC timeline wherever the analysis is done; the
+  run log records it (added 2026-12-12; the times read: ADR 0010). The
+  tools still read artefacts written under any culture: what they parse
+  is theirs.
 - **Hashing.** The input is checked once, at intake (ADR 0002), unless
   the analyst skips that check (below). Nothing in an extracted
   collection is hashed (amended 2026-12-12: the files the run read were

@@ -42,6 +42,9 @@ For the tools read as CSV, their times:
   analysis machine's culture gives it.
 - Give the tool a time format whose separators are literal, and read
   only the form tested.
+- As the one before, with each tool run in .NET's invariant
+  globalisation mode, so that neither the analysis machine's culture
+  nor its calendar reaches what the tool writes (added 2026-12-12).
 
 Which tool output is kept:
 
@@ -58,8 +61,9 @@ EvtxECmd's recovery of records from a log's cleared chunks and slack:
 ## Decision Outcome
 
 Chosen options: JSON wherever it carries everything the analyser
-needs, CSV otherwise; literal separators and only the tested time form
-for CSV; keep only the form read; recover event log records. Because
+needs, CSV otherwise; literal separators, invariant mode and only the
+tested time form for CSV (amended 2026-12-12: invariant mode added);
+keep only the form read; recover event log records. Because
 the JSON forms write each time with `Z`, where the CSV forms of the
 same tools write the same instants with no marker and in the analysis
 machine's culture; because, where the project's tests compared the two
@@ -83,16 +87,24 @@ see.
   marks what the tool writes, not a basis: whether a time counts as
   UTC is still ADR 0001's, as for any tool's time.
 - **CSV read.** AppCompatCacheParser, RBCmd, AmcacheParser, SrumECmd,
-  SumECmd and WxTCmd, which write no JSON. Where such a tool takes a
-  time format, the analyser gives it
-  `yyyy-MM-dd HH':'mm':'ss.fffffff`: quoted separators, which .NET
-  writes as they stand whatever the culture, and the full fraction.
-  This is to be shown for each tool before it is relied on, and the
-  format is confirmed once the project's test of the CSV forms' time
-  zones has been seen. A time in any other form fails that file's
-  processing (ADR 0003); it is never parsed by guesswork. Where the
-  zone of a CSV time column is not established, the time is placed as
-  ADR 0001 says for a time without a UTC basis.
+  SumECmd and WxTCmd, which write no JSON. Each runs in .NET's
+  invariant globalisation mode (ADR 0009), and where it takes a time
+  format the analyser gives it `yyyy-MM-ddTHH:mm:ss.fffffff`: ISO 8601
+  with the full fraction, written the same whatever the analysis
+  machine's zone or culture (amended 2026-12-12, after the project's
+  test of the CSV forms' time zones, where it had given
+  `yyyy-MM-dd HH':'mm':'ss.fffffff`, to be confirmed by that test).
+  In that test, five of these tools (SumECmd not run) wrote the same
+  CSV, byte for byte, under two analysis zones and three cultures, and
+  the columns whose values could be matched against a logged scenario
+  were in UTC: RBCmd's DeletedOn; AmcacheParser's
+  FileKeyLastWriteTimestamp and LinkDate; SrumECmd's EndTime,
+  EventTimestamp and StartTime. Those columns are read as UTC, each row
+  that rests on one marked as resting on the project's own test until
+  the knowledge base has reviewed it. A time in any other form fails
+  that file's processing (ADR 0003); it is never parsed by guesswork.
+  Where the zone of a CSV time column is not established, the time is
+  placed as ADR 0001 says for a time without a UTC basis.
 - **What is kept.** Each tool writes only the form the analyser reads.
   What it writes for the run is kept in the run folder, never trimmed,
   so that an analyst can check a row against the records it came from
