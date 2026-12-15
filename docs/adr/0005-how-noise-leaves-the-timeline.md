@@ -63,13 +63,14 @@ reach.
   by the field and kind of record it came from; no rule reads the
   records again. (Amended 2026-12-02: it read "conditions on the values
   of those records".)
-  Each condition is one comparison from a closed list of literal forms
-  (equals, one of a set, starts with, ends with, a number at most or at
-  least), the same list known-bad's conditions use, a form added to it
-  by name when a condition needs one (amended 2026-12-12, ADR 0008); no
-  pattern language is used, and no other program's rule
-  language is emulated. A condition on a value the row values lack is
-  not met, so the row is kept.
+  Each condition is one comparison from a list of named forms (equals,
+  one of a set, starts with, ends with, a number at most or at least),
+  the same list known-bad's conditions use, a form added to it by name
+  when a condition needs one, a pattern form among them (amended
+  2026-12-12, ADR 0008); no other program's rule language is emulated.
+  (Amended 2026-12-15: it read "a closed list of literal forms" and "no
+  pattern language is used".) A condition on a value the row values
+  lack is not met, so the row is kept.
 - Where the knowledge states a count, a rule carries it as a bound:
   the rows that match the rule and share named values, such as the
   account or the source, within a time span, are dropped only while

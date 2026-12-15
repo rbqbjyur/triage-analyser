@@ -70,11 +70,13 @@ knowledge is but how likely this particular thing is to be a tell.
   records of its action when they are joined into its row, so a process
   start carries its parent's values where its records give them, and
   before any noise rule drops a
-  row (ADR 0005). The conditions use one closed list of literal forms,
-  those the knowledge base's conditions need, applied by the same
-  evaluator as the noise rules; no pattern language is used, and no
-  other program's rule format is emulated. Noise rules use the same
-  list (amended 2026-12-12: it read "Noise rules keep their forms").
+  row (ADR 0005). The conditions use one list of named forms, those
+  the knowledge base's conditions need, a pattern form among them where
+  a condition needs one, applied by the same evaluator as the noise
+  rules; no other program's rule format is emulated. Noise rules use
+  the same list (amended 2026-12-12: it read "Noise rules keep their
+  forms"; amended 2026-12-15: it read "one closed list of literal forms"
+  and "no pattern language is used").
 - A program is matched by its name, never by a file hash: it is as
   noteworthy in every artefact that names it as in one that records its
   hash.
