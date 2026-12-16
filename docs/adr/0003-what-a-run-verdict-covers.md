@@ -58,7 +58,7 @@ cannot be filled says so. The rule itself is unchanged.
 
 - Intake:
   - PASS where the collection matches its reference hash: the zip's,
-    each split volume's, or one a Velociraptor or KAPE collection's own
+    each zip part's, or one a Velociraptor or KAPE collection's own
     records hold outside the files it covers.
   - WARN where it cannot be verified: no reference hash (an extracted
     collection among them, whatever per-file hashes it holds inside it:
@@ -75,24 +75,27 @@ cannot be filled says so. The rule itself is unchanged.
   - FAIL on a mismatch, both hashes named: nothing is analysed, every
     later check is not run, and the verdict is FAIL, not STOPPED.
   - A split zip that is not complete or not in order is refused before
-    analysis, naming the volume, as any other refusal.
+    analysis, naming the zip part, as any other refusal.
 - Processing: every file read went through its tool, each tool's
-  output was read, every record its tools wrote is accounted for (in a
+  output was read, the records each file holds were reconciled against
+  the records its tool wrote out (amended 2026-12-16, ADR 0009), every
+  record its tools wrote is accounted for (in a
   row, filtered out by the analyser after the run, dropped by a noise
   rule, or not in a row with its reason; what a tool filtered during
   its own run is never part of the sum, and a record not accounted for
   fails the check), and every output was written (no output is hashed:
   amended 2026-12-07, ADR 0009).
-  - WARN where the tool reports a file damaged and only partly reads
-    it, or reports it unreadable and takes nothing from it; and where
-    the analyst chose to go on without a tool the input needed, its
+  - WARN where the analyst chose to go on without a tool the input needed, its
     files not read at the analyst's request (amended 2026-12-07, ADR
-    0009); and where a hive its header shows dirty is read without its
+    0009); and where a hive RECmd's lines show dirty is read without its
     transaction logs, which are not in the input: a part read, the one
     thing a collection lacks that is graded (amended 2026-12-12, ADR
-    0009).
+    0009). (Amended 2026-12-16, ADR 0009: a file the tool reported
+    damaged, and read in part or not at all, was WARN.)
   - FAIL on a processing error: a tool's run failed or its output
-    could not be read; a file the analyser could not read, extract or
+    could not be read; a file whose records the tool did not all write
+    out, damage included, and a file a tool's error line names (amended
+    2026-12-16, ADR 0009); a file the analyser could not read, extract or
     stage; a zip entry that fails its CRC-32 check, in a zip with no
     reference hash (it is not read, and the run goes on: amended
     2026-12-12, which drops the manifest check that stood here); a
@@ -148,7 +151,7 @@ cannot be filled says so. The rule itself is unchanged.
   intake; the overview lists the rest. A Warnings entry never changes the verdict.
   Just before the result block, in every mode, the console gives the
   run's counts as the overview counts them: the timeline's rows, the
-  rows known-bad and the rows in each Priority category; they are
+  rows with an indicator match and the rows at each criticality level; they are
   shown, never graded (amended 2026-12-12).
 
 ### Consequences

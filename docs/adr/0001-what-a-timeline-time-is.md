@@ -42,8 +42,11 @@ column as if it were known.
 - A row's time is labelled with the tool and the column it came from,
   word for word (for example "EvtxECmd TimeCreated"). No meaning is
   claimed for it until the knowledge base holds one.
-- A time counts as UTC when the knowledge base states that its output
-  is UTC. Where it states nothing yet, the analyser may rely on its own
+- A time counts as UTC where the knowledge base states that time UTC,
+  within the statement's scope (the tool's version, the output and its
+  options, and which of its times), its grade carried where the code
+  relies on it (amended 2026-12-16: it read "when the knowledge base
+  states that its output is UTC"). Where it states nothing yet, the analyser may rely on its own
   test, sent to the knowledge base, until the knowledge base has
   decided: only for the time columns the test observed, the kind of
   input tested and the options the analyser runs the tool with, on

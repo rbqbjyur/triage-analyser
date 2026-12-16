@@ -56,6 +56,14 @@ How processing is judged:
 - From each tool's exit code.
 - From each tool's console: its counts against the files it was given,
   and its lines marking a file read in part or not read.
+- From each tool's console, and the records each file holds reconciled
+  against the records the tool wrote out (added 2026-12-16).
+
+What shows a hive whose transaction logs hold changes not yet written
+into it (added 2026-12-16):
+
+- The analyser's own reading of the hive's header.
+- The lines of the tool that replays the logs.
 
 A hive whose transaction logs are present:
 
@@ -79,8 +87,10 @@ Recording each tool:
 
 Chosen options: the tools folder, then PATH, then a prompted run's
 question; stop for a missing tool, with a knowing way on; gate on the
-output's form; judge processing from the console; read a dirty hive
-with its logs both ways; hash the input once, never the outputs;
+output's form; judge processing from the console and from each
+file's records reconciled against what its tool wrote out; read a
+dirty hive with its logs both ways, the tool's lines showing which
+hives are dirty; hash the input once, never the outputs;
 record each tool's path, version, SHA-256 and signature. Because an
 analyst may have installed the tools any way at all, and an
 installer's record is one installer's, not the analyser's to rely on;
@@ -90,7 +100,11 @@ must not be held up; because a newer tool is presumed to work as the
 tested one until its output shows otherwise, and its output's form is
 what the analyser actually depends on; because the tools have exited 0
 over damaged files and 1 with some outputs written, so an exit code
-alone cannot show a whole read; because neither reading of a hive
+alone cannot show a whole read; because a tool has dropped the records
+of a damaged event log with no line, no error counted and exit 0, and
+the records of a damaged hive with only warning lines, so its console
+alone cannot show a whole read either (added 2026-12-16); because
+neither reading of a hive
 whose logs hold pending changes was shown to hold everything the other
 does; and because everything after intake derives from the input as
 intake checked it, once, so hashing it again spends the incident's
@@ -125,19 +139,27 @@ time on provenance alone.
   reporting a changed form, is the analyst's.
 - **Each tool recorded.** The run log records each tool's path, the
   version from its file, the SHA-256 of the program files the run
-  starts, and its Authenticode state and signer; a signature that is
+  starts, those of the plugin libraries RECmd loads included (amended
+  2026-12-16), and its Authenticode state and signer; a signature that is
   invalid, or not the tool's vendor's, is a line in the Warnings
   section and stops nothing. Where a tool reads map files, a digest over
   the map files read is recorded, so the output can be reproduced. The
   version a tool prints is not compared with its file's.
 - **Processing judged per input file.** Each tool's console is read as
   the tool runs, by rules in the script alone (no judgement outside
-  them). A file the tool reports damaged, and reads in part or not at
-  all, is WARN, the file named in the Warnings section, as ADR 0003
-  has it: that is the evidence's state, not a fault of the run. A run
-  that went wrong fails: a count of the tool's that does not reconcile
-  with the files it was given, a file not read with no reason the tool
-  gives, and any line at error level the analyser has no reading for.
+  them), and the records each file holds are reconciled against the
+  records the tool wrote out for it (added 2026-12-16). A file fails,
+  named in the run's records: where the tool wrote out fewer of its
+  records than it holds, whatever the reason, damage included, since
+  the run cannot tell records lost to damage from records the tool
+  dropped; where a line at error level names it; and where it was not
+  read, with no reason the tool gives (amended 2026-12-16: a file the
+  tool reported damaged, and read in part or not at all, was WARN, as
+  the evidence's state). A run that went wrong fails too: a count of
+  the tool's that does not reconcile with the files it was given (for
+  RECmd, the hives it found: amended 2026-12-16), and any line at error
+  level the analyser has no reading for. What shows the records an
+  event log file or a hive holds is the knowledge base's to state.
   Outputs a tool wrote are read even where it exits 1, the failure put
   to its file. The outcome for each file goes into the analyser's
   records and is summed up in the overview. The console itself is not
@@ -150,18 +172,24 @@ time on provenance alone.
   out as itself rather than as a plugin's summary of its key (the
   project's tests showed a plugin's rows in place of the values), and
   binary values included as their bytes.
-- **Hives and their transaction logs.** The analyser reads each hive's
-  header first, to find the hives whose logs hold changes not yet
-  written into them. Any other hive is read once. Such a hive whose
-  logs are present is read twice, in parallel: with its logs applied,
-  and as the hive file alone (staged without its logs). Each value
-  keeps where it came from: the hive file (the same in both readings),
-  the transaction logs (only with the logs applied, or changed there),
-  or the hive as it was before its logs were applied (only in the hive
-  file alone). Such a hive whose logs are not in the input is read as
-  it is, with the caveat "read from a hive whose transaction logs were
-  not in the input" on what rests on it, and processing WARN. The same
-  applies to each tool that reads hives.
+- **Hives and their transaction logs.** Each hive is read with its
+  logs applied where they are in the input. RECmd's own lines show
+  which hives it found holding changes not yet written into them and
+  replayed: they show that a replay happened, not that the logs were
+  the hive's own or that every entry was applied, and nothing more is
+  claimed from them (amended 2026-12-16: the analyser read each hive's
+  header first, to find such hives). Any other hive is read once. Such
+  a hive whose logs are present is read a second time, as the hive file
+  alone (staged without its logs), the second readings in parallel.
+  Each value keeps where it came from, as far as the two readings show
+  it: the hive file (the same in both readings), the transaction logs
+  (only with the logs applied, or changed there), or the hive as it was
+  before its logs were applied (only in the hive file alone). Such a
+  hive whose logs are not in the input is read as it is (RECmd given
+  `--nl true`, without which it refuses the hive and exits 1: the
+  knowledge base, run, at `2a97852`), with the caveat "read from a hive
+  whose transaction logs were not in the input" on what rests on it,
+  and processing WARN. The same applies to each tool that reads hives.
 - **The evidence.** No input is hashed again after a tool's run. No
   output path the run gives a tool may name a staged input or lie in a
   folder that holds one. No tool is started without its input option,
@@ -169,7 +197,10 @@ time on provenance alone.
   records each command line. A tool that takes a folder for its own
   temporary copies of the evidence (`--temp`) is given one under the
   run's working folder, removed with it: without it, several write
-  such copies into their own install folder (added 2026-12-12).
+  such copies into their own install folder (AmcacheParser: the
+  knowledge base, at `2a97852`; SQLECmd, SrumECmd, SumECmd and WxTCmd:
+  the project's findings, not yet reviewed by the knowledge base;
+  added 2026-12-12).
 - **The network.** Each tool process is started with
   `Exceptionless__Enabled=false` in its own environment, never in the
   machine's, to turn off its error reporting, since an error report
@@ -183,7 +214,8 @@ time on provenance alone.
   not depend on the analysis machine's culture: the analyst reads
   ISO 8601 times on a UTC timeline wherever the analysis is done (a
   tool that writes the analysis machine's local time, as SQLECmd's JSON
-  over the Windows Timeline database does, is not changed by it: ADR
+  over the Windows Timeline database does (the knowledge base,
+  inferred, at `2a97852`), is not changed by it: ADR
   0010; added 2026-12-12); the run log records it (added 2026-12-12;
   the times read: ADR 0010). The tools still read artefacts written
   under any culture: what they parse is theirs.
@@ -217,11 +249,14 @@ names are settled with the help.
   gives a timeline that looks complete without the analyst choosing it.
 - After a tool update that changes an output's form, that output fails
   processing until the analyser is updated; the analyst sees which.
-- A dirty hive with its logs costs two readings in place of one, in
-  parallel. If the hive file alone is shown never to add anything to
+- A damaged file whose records the tool did not all write out fails
+  processing, so a collection holding one gives Processing FAIL (added
+  2026-12-16).
+- A dirty hive with its logs costs two readings in place of one. If the hive file alone is shown never to add anything to
   the reading with logs applied, the second reading goes.
 - What a tool's console prints for a partial or failed read, and its
-  counts, must be known for each tool before its outputs are judged by
+  counts, and what shows the records each file holds, must be known for
+  each tool and each kind of file before its outputs are judged by
   them; a line the analyser has no reading for fails processing until
   it does.
 - A run folder can no longer be checked against hashes of its own:

@@ -66,7 +66,10 @@ needs, CSV otherwise; invariant mode and only the tested time form,
 mode added, and the literal separators of the form first chosen
 dropped);
 keep only the form read; recover event log records. Because
-the JSON forms write each time with `Z`, where the CSV forms of the
+the JSON forms write each record's own time with `Z` (EvtxECmd's
+TimeCreated and RECmd's LastWriteTimestamp: the knowledge base, at
+`2a97852`, each with its grade where the code relies on it; amended
+2026-12-16: it read "write each time with `Z`"), where the CSV forms of the
 same tools write the same instants with no marker and in the analysis
 machine's culture; because, where the project's tests compared the two
 forms, the JSON forms chosen carried the values the analyser needs
@@ -90,9 +93,10 @@ see.
   is still to be shown for each tool before it is relied on. A `Z`
   marks what the tool writes, not a basis: whether a time counts as
   UTC is still ADR 0001's, as for any tool's time. One exception is
-  known: SQLECmd's JSON over the Windows Timeline database wrote the
-  analysis machine's local time with no marker in the project's test
-  (added 2026-12-12); how it is read is decided with the release that
+  known: SQLECmd's JSON over the Windows Timeline database writes the
+  analysis machine's local time with no marker (the knowledge base,
+  inferred, at `2a97852`, first shown by the project's test; added
+  2026-12-12); how it is read is decided with the release that
   reads it.
 - **CSV read.** AppCompatCacheParser, RBCmd, AmcacheParser, SrumECmd,
   SumECmd and WxTCmd, which write no JSON. Each runs in .NET's
@@ -107,9 +111,12 @@ see.
   the columns whose values could be matched against a logged scenario
   were in UTC: RBCmd's DeletedOn; AmcacheParser's
   FileKeyLastWriteTimestamp and LinkDate; SrumECmd's EndTime,
-  EventTimestamp and StartTime. Those columns are read as UTC, each row
-  that rests on one marked as resting on the project's own test until
-  the knowledge base has reviewed it. A time in any other form fails
+  EventTimestamp and StartTime. A CSV time column is read as UTC where
+  the knowledge base states it UTC, with its grade (ADR 0001); the
+  project's test went to it as findings and was taken in (amended
+  2026-12-16: those columns were read as UTC, each row that rests on
+  one marked as resting on the project's own test until the knowledge
+  base had reviewed it). A time in any other form fails
   that file's processing (ADR 0003); it is never parsed by guesswork.
   Where the zone of a CSV time column is not established, the time is
   placed as ADR 0001 says for a time without a UTC basis.
@@ -124,11 +131,12 @@ see.
   unchanged.
 - **Recovered event log records.** EvtxECmd runs with record recovery.
   A recovered record's row says that it was recovered and how, as the
-  tool reports it: from a cleared chunk, from slack, or after an
-  error. What it costs is measured; it is not left out to save time
+  tool reports it (its Recovered value; amended 2026-12-16: it listed
+  the ways as "from a cleared chunk, from slack, or after an
+  error"). What it costs is measured; it is not left out to save time
   (the analyser has no timed target: ADR 0007, amended 2026-12-12).
 - **Console logs.** A tool's own console-log file is not part of its
-  native output: ADR 0009 turns it off where the tool allows, and it is
+  tool output: ADR 0009 turns it off where the tool allows, and it is
   never read.
 
 ### Consequences

@@ -13,7 +13,7 @@ program running or an account logging on. The Eric Zimmerman tools
 write records, and one action can leave records in several artefacts,
 while one record can show more than one action. The analyser joins the
 records of each action into one row, takes the row's values from them
-once, and tests known-bad, techniques, priority and noise on those
+once, and tests indicators, techniques, criticality and noise on those
 values (ADRs 0005, 0008).
 
 An examiner will ask:
@@ -57,7 +57,7 @@ Values from a record of another action, such as the logon session
 behind a process start:
 
 - The account only, for attribution.
-- Every value the link gives, marked as coming through it.
+- Every value the cross-reference gives, marked as coming through it.
 
 A date window and an action at its edge:
 
@@ -82,13 +82,13 @@ A record an action can have but a row lacks:
 Chosen options: the knowledge base's statements of how records relate,
 carried by the analyser's join rules; one row for each action a record
 shows; the time the knowledge base ranks as the action's own; every
-value a link gives; the date window taken exactly; every row of a group
+value a cross-reference gives; the date window taken exactly; every row of a group
 marked; an absence tested only as the knowledge base states it.
 Because how the records of an action relate is a fact about artefacts,
 which is the knowledge base's to research and state, so rules of the
 analyser's own making would be guesses presented as joins; because the
 earliest of several times can be when a record was written, not when
-the action happened; because a value reached through a link, such as
+the action happened; because a value reached through a cross-reference, such as
 the address a logon came from, is part of what the analyst needs to
 read the action; because the analyst who sets a date window sets its
 margin too; because a row stands for one action, and a pattern is made
@@ -118,22 +118,26 @@ repeat on most rows and give the analyst nothing to act on.
   the knowledge base ranks highest for that kind of action, among those
   its records hold; every other time is in Details under its time label
   (ADR 0011 sets a one-record row's).
-- **A link** brings values from a record of another action onto a row,
-  each marked as coming through it ("via logon session"), and they are
-  tested by known-bad and noise rules like any other row value. The
-  linked artefact is named in Source after the row's own, and its
-  record in the JSON Lines form's `Records`, marked as linked. The
-  linked record keeps its own row. Which records link, and on what, is
+- **A cross-reference** brings values from a record of another action
+  onto a row, each marked as coming through it ("via logon session"),
+  and they are tested by indicators and noise rules like any other row
+  value (amended 2026-12-16: "link", now the knowledge base's word
+  cross-reference). The cross-referenced artefact is named in Source after the row's own, and its
+  record in the JSON Lines form's `Records`, marked as cross-referenced.
+  That record keeps its own row. Which records are cross-referenced,
+  and on what, is
   the knowledge base's.
 - **The date window** is taken exactly as given: a record outside it
   joins nothing. ADR 0004's exception stands: records that open, close
-  or split an active window, or link a row to its account, are used
+  or split an active window, or give a row its account through a
+  cross-reference, are used
   from outside the date window, the row saying so, and make no row
   there.
 - **A condition over several actions** is tested after each row's own
-  known-bad test and before any noise rule. Every row of a group that
-  meets it matches known-bad: its descriptor expanded, Known-bad naming
-  the condition, its techniques and priority from it. The overview
+  indicator test and before any noise rule. Every row of a group that
+  meets it has an indicator match: its descriptor expanded, Indicator
+  match naming the condition, its techniques and criticality from
+  it. The overview
   counts each group once. How such a condition is stated is the
   knowledge base's.
 - **A row says nothing of records it lacks.** The overview and the
