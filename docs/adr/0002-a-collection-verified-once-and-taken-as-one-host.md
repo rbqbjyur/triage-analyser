@@ -9,7 +9,7 @@ date: 2026-11-21
 
 This decision is for the analyser's planned pipeline, in work and not
 yet released. It reads one host's triage collection a run: a
-collector's zip or its split zip's volumes with the collector's log,
+collector's zip or the zip parts of its split zip with the collector's log,
 an extracted collection, a Velociraptor or KAPE collection, a mounted
 image, or loose files. It runs Eric Zimmerman's tools over the files
 they need: those on disk where they are, a zip's entries extracted into
@@ -29,7 +29,7 @@ on afterwards:
 
 Verification:
 
-- Verify once, on input: the zip, or each split volume, against the
+- Verify once, on input: the zip, or each zip part, against the
   SHA-256 the collector's log recorded; nothing beneath a verified zip
   hashed again.
 - Hash each entry again as it is extracted and staged, against its
@@ -85,13 +85,13 @@ input, with every disagreement shown rather than refused or
 reconciled, and a hive placed beside the collection second, after one
 inside it, as the analyst's own retrieval.
 
-- The zip, or each split volume, is checked against the collector's
+- The zip, or each zip part, is checked against the collector's
   log. A mismatch stops the run before analysis, naming both hashes.
-  A split zip must be complete and in order, every volume but the last
+  A split zip must be complete and in order, every zip part but the last
   of the collector's fixed size, and, where the log is given, exactly
-  the volumes the log lists; otherwise it is refused before analysis,
-  naming the volume.
-- The analyst may skip the hash checks, the zip's or each volume's
+  the zip parts the log lists; otherwise it is refused before analysis,
+  naming the zip part.
+- The analyst may skip the hash checks, the zip's or each zip part's
   against the log, by a parameter, for
   results before the input is verified; a split zip is still refused
   when it is not complete or not in order. The run is then labelled
@@ -101,12 +101,12 @@ inside it, as the analyst's own retrieval.
   `collection.csv`); an entry it reads with no manifest row, or a
   manifest row it needs whose entry is not in the zip, is named in the
   Warnings section when met. A manifest row that records a file the
-  collector could not write is a collection gap, reported as one with
+  collector could not write is an uncollected file, reported as one with
   the collector's outcome.
 - With no reference hash (no log, a log that names no hash, a hash the
   collector could not calculate), the zip is read as it is, not hashed,
   and reported as unverified, "no reference hash"; the run log names it
-  by path, size and times. Volumes that do carry a hash are still
+  by path, size and times. Zip parts that do carry a hash are still
   checked against it. A log that names no hash for the zip is not tied
   to it: nothing from it is used for the host or the version, and it is
   named in Warnings. Each entry the run extracts from such a zip is
@@ -143,7 +143,7 @@ inside it, as the analyst's own retrieval.
   volume); a SYSTEM hive placed beside it, when the folder holding the
   collection is given; in an input with no collection, a SYSTEM hive
   among the loose files; the collector's own record of the host, from a
-  log tied to the zip or its volumes by hash; the zip's or folder's
+  log tied to the zip or its zip parts by hash; the zip's or folder's
   name. Every other host basis present is shown with its value. A host
   basis that differs goes in Warnings, naming each value and where it
   came from, and is never reconciled. Two collections in one input are

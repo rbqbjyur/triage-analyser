@@ -26,7 +26,8 @@ date window harder than a comparison of two times:
   host's local time, and ADR 0001 places such times on the timeline
   rather than leave them out;
 - some records outside the date window are needed by rows inside it: the
-  records that bound an active window or link a row to its account, and
+  records that bound an active window or give a row its account through
+  a cross-reference, and
   the ones the host facts are read from.
 
 ## Considered Options
@@ -61,21 +62,24 @@ tool whose times are all of unknown zone.
   from that record alone would be sorted by, per tool output and before
   records are joined into rows. Each record it leaves out is counted as
   filtered out by the analyser after the run (ADR 0003).
-- A tool's filter known to compare that same time as the tool writes
-  it, against the bounds as given and with both bounds inclusive, but
-  whose time's zone is not known to be UTC, is given the date window
-  widened by the margin (the start less 12 hours, the end plus 14
-  hours); the analyser then applies the date window itself. A tool's
-  filter whose comparison is not known in that way is not used: the
-  tool runs without its date filter.
+- A tool's filter is used only where the tool runs in .NET's invariant
+  globalisation mode (ADR 0009) and the filter is known to compare that
+  same time as the tool writes it, against the bounds as given and with
+  both bounds inclusive, the knowledge that says so cited with its
+  grade (amended 2026-12-16: a tool's filter read the bounds in the
+  analysis machine's culture). Where that time's zone is not known to
+  be UTC, the filter is given the date window widened by the margin
+  (the start less 12 hours, the end plus 14 hours); the analyser then
+  applies the date window itself. Any other tool filter is not used:
+  the tool runs without its date filter.
 - A record whose time's zone basis is not UTC (unknown zone, or host
   local time or the analysis machine's local time not converted) is
   kept where that time could fall inside the date window in some zone
   of the margin, and filtered out otherwise. A time that is UTC by the
   analyser's own test, not yet reviewed, is compared as UTC.
 - Not limited by the date window: the runs that read the host facts,
-  and the records that open, close or split an active window or link a
-  row to its account. A row inside the date window whose account rests
+  and the records that open, close or split an active window or give a
+  row its account through a cross-reference. A row inside the date window whose account rests
   on a record outside it says so.
 
 ### Consequences
@@ -94,7 +98,7 @@ tool whose times are all of unknown zone.
   hours after its end, not exactly.
 - A tool may run with no date filter of its own until what its filter
   compares is known, so a run with a date window may take as long as
-  one without; its native output is then not narrowed by date.
+  one without; its tool output is then not narrowed by date.
 - Neither the margin nor any other option catches a wrong clock on the
   examined host.
 - The date window narrows what a run covers, and says so; it is not a

@@ -65,7 +65,7 @@ reach.
   of those records".)
   Each condition is one comparison from a list of named forms (equals,
   one of a set, starts with, ends with, a number at most or at least),
-  the same list known-bad's conditions use, a form added to it by name
+  the same list indicators' conditions use, a form added to it by name
   when a condition needs one, a pattern form among them (amended
   2026-12-12, ADR 0008); no other program's rule language is emulated.
   (Amended 2026-12-15: it read "a closed list of literal forms" and "no
@@ -82,10 +82,12 @@ reach.
   from the collection with what it rests on. Where a run does not
   establish the role, a rule scoped to a role is not applied and its
   rows are kept.
-- A row that matches known-bad is never dropped. An event's tie to an
-  ATT&CK technique does not override a noise condition: the condition
-  is the knowledge base's own statement of when its records show
-  nothing an analyst needs.
+- A row with an indicator match is never dropped. An event's tie to an
+  ATT&CK technique does not override a noise condition: that
+  precedence is the analyser's own, since a noise condition is the
+  knowledge base's statement of when its records show nothing an
+  analyst needs (amended 2026-12-16: it read as if the knowledge base
+  set the precedence).
 - A rule rests on one answer of the knowledge base. Where it gives no
   answer, or answers that conflict, there is no rule, and the release
   names a knowledge gap.
@@ -107,9 +109,9 @@ reach.
 - The noise file holds every dropped row in the timeline's columns,
   with one more naming the rule that dropped it. Its Source names the
   artefacts each row rests on, as the timeline's does, and its JSON
-  Lines form gives each record's place in the kept native output
+  Lines form gives each record's place in the kept tool output
   (amended 2026-12-07, ADR 0011, where it had said that its source
-  references locate each record in the kept native output; no output
+  references locate each record in the kept tool output; no output
   is hashed: amended 2026-12-07, ADR 0009).
 - A drop resting on knowledge that is not settled carries its caveat
   on its row in the noise file, and the Warnings section has one line

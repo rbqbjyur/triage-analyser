@@ -15,7 +15,7 @@ its knowledge. Some of its work PowerShell alone does too slowly or
 could not be made to do: checking the CRC-32 of each entry extracted
 from a zip with no reference hash (ADR 0002; amended 2026-12-12: it
 read "of every entry in a collection's zip"), and reading a zip split
-into volumes without first joining them into one file on disk. An
+into zip parts without first joining them into one file on disk. An
 examiner will ask what code a run executed and whether it can be
 read; a contributor will ask why
 the tables are not in data files, and why a PowerShell tool compiles
@@ -48,7 +48,7 @@ because literals hold the tables' types and nesting (a noise rule's
 several conditions, a join's several records) without a parser of the
 analyser's own; because a CRC-32 in PowerShell was far too slow for a
 collection's zip, and a PowerShell class could not be made to serve as
-a stream over a split zip's volumes in the form tried, where a
+a stream over a split zip's zip parts in the form tried, where a
 compiled one read them with nothing written to disk; because source in
 the script is read in the same diff as the rest of the code, where a
 library would be a binary no diff shows; and because a failure found
@@ -62,7 +62,7 @@ Windows 11 with Windows PowerShell 5.1:
 |---|---|
 | CRC-32 in PowerShell, over 1 MiB | 2.08 MiB/s |
 | Compiled CRC-32 inside a read of a zip's entries (read and inflate included) | 281.85 MiB/s |
-| A PowerShell class as a stream over a split zip's volumes | failed at load, in the one form tried |
+| A PowerShell class as a stream over a split zip's zip parts | failed at load, in the one form tried |
 | Compiled stream over a 4.25 GiB split zip | 15.952 s, its compile included; nothing written to disk |
 | Compiled JSON reader that parses every line, against PowerShell's | 12.6 % faster (9.8 % with its compile) |
 

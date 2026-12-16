@@ -132,9 +132,9 @@ A byte order mark on the CSVs:
 Colour:
 
 - None.
-- Whole rows, by tactic or by priority.
+- Whole rows, by tactic or by criticality.
 - Cells, each coloured column with colours of its own: Tactics by
-  tactic, Priority by category.
+  tactic, Criticality by level.
 
 The tactic that colours a Tactics cell, where a row has several:
 
@@ -160,7 +160,7 @@ Chosen options: the analyser's own columns; Source as artefacts an
 analyst names, with record locators in the JSON Lines form only; real
 line breaks in Details only; JSON Lines when asked for, with the CSVs
 optional; two ODS workbooks; times converted; the host in the file
-names only; no byte order mark; colour on the Tactics and Priority
+names only; no byte order mark; colour on the Tactics and Criticality
 cells, the tactic the action serves; an action that crosses hosts as
 source and destination, each side by every name and address its
 records give, a side they do not name as `?` with its reason in
@@ -181,7 +181,7 @@ common CSV readers that are not told of a byte order mark take it into
 the first column's name (Python's `csv` module on a file opened as
 plain UTF-8; Node's csv-parse with its default settings). Colour goes
 on cells, not rows, so that each column keeps colours of its own and
-tactic and priority show at once; it follows the tactic the action
+tactic and criticality show at once; it follows the tactic the action
 serves, because MITRE defines no main tactic for a technique (it lists
 a technique under each tactic it can serve), and the same technique
 can serve one tactic in one action and another in the next. Neither
@@ -205,9 +205,12 @@ height each time the file opens. The noise workbook is kept for
 searching, not reading, so it takes no time on row heights or colour
 (amended 2026-12-12).
 
-- **Columns**, in order: `Time (UTC)`, `Time (host local)`, `Priority`,
-  `Host`, `Account`, `Attribution`, `Tactics`, `Descriptor`, `Details`,
-  `Techniques`, `Known-bad`, `Caveats`, `Time label`, `Source`. There is
+- **Columns**, in order: `Time (UTC)`, `Time (host local)`,
+  `Criticality`, `Host`, `Account`, `Attribution`, `Tactics`,
+  `Descriptor`, `Details`, `Techniques`, `Indicator match`, `Caveats`,
+  `Time label`, `Source` (amended 2026-12-16: `Criticality` and
+  `Indicator match` were `Priority` and `Known-bad`, the knowledge
+  base's words taking their place). There is
   no row ID: the order is fixed, and Timeline Explorer numbers its
   lines. `Time (host local)` comes from the host's zone setting, `not
   determined (...)` where the UTC time or the zone is not known. `Host`
@@ -218,8 +221,9 @@ searching, not reading, so it takes no time on row heights or colour
   windows, or `not determined (...)`. `Tactics` and `Techniques` give
   each ID with its name, techniques strongest first; Tactics gives
   first the tactic the row's strongest technique serves in its action,
-  then the row's other tactics in ATT&CK's matrix order. `Known-bad`
-  names the condition, or `case indicator: <value>`, and is empty where
+  then the row's other tactics in ATT&CK's matrix order. `Indicator
+  match` names the indicator, or `case indicator: <value>`, and is
+  empty where
   none matched.
 - **Host, where an action crosses hosts** (amended 2026-12-08): the
   source, ` > `, then the destination, the source first whichever side
@@ -249,20 +253,24 @@ searching, not reading, so it takes no time on row heights or colour
   alone, since where it came from is not known; with, in brackets, the
   event ID, table or key its records come from where the file holds more
   than one (`Security.evtx [4624]`). Where each record sits in the kept
-  native output is given in the JSON Lines form, never in the CSV.
+  tool output is given in the JSON Lines form, never in the CSV.
 - **Formats.** CSV in UTF-8 without a byte order mark, CRLF, every cell
-  quoted, the header too. Priority's values start with one digit and a
-  space, so that an ascending text sort puts "not stated" after the
-  stated categories. A recovered event log record's caveat is `record:
+  quoted, the header too. Criticality's values start with one digit
+  and a space, so that an ascending text sort puts "not stated" after
+  the stated levels. A recovered event log record's caveat is `record:
   recovered (<how, as the tool reports it>)`. The run log and the
   overview give the script as `noctuary <version> (SHA-256 <hex>)`. UTC
   as `yyyy-MM-ddTHH:mm:ss.fffffffZ` on every row, one width so that a
   text sort is a time sort; a time of unknown zone in the same form,
   unconverted, without `Z`; host local time with its offset. A time
   stated in host local time or the analysis machine's is converted to
-  UTC, its caveat naming what the conversion rested on, the value as
-  written kept in Details under its time label; a time in an hour a
-  clock change repeats says so. Rows are sorted by row time, then
+  UTC by that zone's rules for the time's own date, as the knowledge
+  base states they are read, and `Time (host local)` from UTC the same
+  way, never by the bias in force when the host was collected; its
+  caveat names what the conversion rested on, the value as written kept
+  in Details under its time label; a time in an hour a clock change
+  repeats or skips says so (amended 2026-12-16: the method was not
+  named). Rows are sorted by row time, then
   Source, then Details, as text, so that two runs over the same input
   write the same order. A row's time is the action's time where a field
   of its record holds it, else the record's own time, and the date
@@ -294,7 +302,7 @@ searching, not reading, so it takes no time on row heights or colour
     for a row on the examined host alone, source then destination for
     a crossing, each as the CSV writes it; amended 2026-12-08), Details
     as an ordered list of label and value, and `Records`, each source
-    record's place in the native output (its file relative to the run
+    record's place in the tool output (its file relative to the run
     folder, and its line, row or item).
   - ODS with `-Ods`: `<host>_noctuary.ods`, sheets Overview, Timeline
     and Accounts; `<host>_noise.ods`, sheets Noise and Accounts noise.
@@ -337,14 +345,14 @@ searching, not reading, so it takes no time on row heights or colour
   was found and not read (its path in the input, its source path, its
   artefact and the reason).
 - **A run that stops** once its run folder exists writes its run log,
-  naming where it stopped, and leaves the native output written so far;
+  naming where it stopped, and leaves the tool output written so far;
   the analyser's own outputs are written only by a run that reaches its
   end. A refusal before the run folder is made prints to the console
   alone (ADR 0003).
 - **The overview** is a long-form table (Section, Item, Value, Count,
   Rests on), Warnings first.
 - **The accounts output** has one row per active window and one per host
-  power period, a `Kind` column telling them apart, sorted by start,
+  running period, a `Kind` column telling them apart, sorted by start,
   with the fields Window (`W1`, `W2`, ...), Kind, Account, Logon
   session, Logon kind, Source host, Start, Start because, End, End
   because, Duration, Caveats and Source. Source host is the host the
@@ -362,13 +370,13 @@ searching, not reading, so it takes no time on row heights or colour
   active windows. Where a noise rule drops a logon session's logon row,
   its active windows go to the accounts noise file instead and give no
   row attribution by active window; definitive attribution is
-  unaffected, and known-bad is never dropped.
+  unaffected, and a row with an indicator match is never dropped.
 - **The contract**: the column names and their order, every format
   above, the JSON Lines keys, the file names and the noise files' rule
   column. A new column is a minor release and goes before Source; a
   column removed or renamed, or a format changed, is a major one. Which
   rows appear, how records join, the wording of the Descriptor and
-  Details, Priority's category names and noise rules' names are not
+  Details, Criticality's level names and noise rules' names are not
   contract. Readers find columns by name.
 - **A Timeline Explorer plugin and layout** of the analyser's own are
   released with it, optional: the CSV is complete without them. They are
@@ -396,11 +404,11 @@ searching, not reading, so it takes no time on row heights or colour
     Tactics are grouped by meaning, one hue for each group, lighter and
     darker shades within it; light fills under black text, at a
     contrast of at least 7:1.
-  - Priority: red for the top category, lightening to white for the
-    lowest stated; "not stated" has a neutral look of its own, never
+  - Criticality: red for critical, lightening to white for
+    informational; "not stated" has a neutral look of its own, never
     white, so that it never reads as low.
-  - Known-bad has no colour of its own: its text and the row's
-    priority carry it.
+  - Indicator match has no colour of its own: its text and the row's
+    criticality carry it.
   - In Timeline Explorer the colours are cell rules in the plugin's
     default layouts for the timeline and the noise file; the accounts
     outputs have none. A CSV opened without the plugin has no colour,
@@ -430,7 +438,7 @@ searching, not reading, so it takes no time on row heights or colour
   column added in a later release lands at the end until that layout is
   removed.
 - An analyst who opens the CSV in Timeline Explorer without the
-  plugin, or in Calc, sees no colour; the Tactics and Priority words
+  plugin, or in Calc, sees no colour; the Tactics and Criticality words
   carry the same information.
 - Where the knowledge base does not state which tactic an action
   serves, the Tactics cell shows the neutral fill, and the release says
